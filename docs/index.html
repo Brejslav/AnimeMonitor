@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnimeMonitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AnimeMonitor</h1>
+    <p id="updated" class="muted"></p>
+  </header>
+
+  <nav class="toolbar">
+    <div class="filters" role="tablist">
+      <button data-filter="news" class="active">S novinkou</button>
+      <button data-filter="priority">Prioritní</button>
+      <button data-filter="all">Vše sledované</button>
+      <button data-filter="sleeping">Uspané</button>
+    </div>
+    <input id="search" type="search" placeholder="Hledat název…">
+    <button id="settings-btn" class="ghost" title="Nastavení">⚙</button>
+  </nav>
+
+  <p id="save-status" class="muted" hidden></p>
+  <main id="list"></main>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Nastavení</h2>
+      <p>Aby appka mohla ukládat přepínače Sledovat a Priorita, potřebuje přístupový klíč z GitHubu.
+        Klíč zůstane jen v tomto prohlížeči.</p>
+      <ol>
+        <li>Otevři <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">nový fine-grained token</a>.</li>
+        <li>Repository access: jen <b>AnimeMonitor</b>. Permissions → Contents: <b>Read and write</b>.</li>
+        <li>Vygenerovaný klíč vlož sem.</li>
+      </ol>
+      <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
+      <menu>
+        <button value="cancel" class="ghost">Zavřít</button>
+        <button id="save-token" value="save">Uložit</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <footer class="muted">
+    Data: <a href="https://anilist.co">AniList</a> a
+    <a href="https://www.themoviedb.org">TMDB</a>.
+    This product uses the TMDB API but is not endorsed or certified by TMDB.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

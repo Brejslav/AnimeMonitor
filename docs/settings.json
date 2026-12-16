@@ -1,0 +1,23 @@
+{
+  "anilist_user": "Brejslav",
+  "app_url": "https://brejslav.github.io/AnimeMonitor/",
+  "franchises": {},
+  "western": [
+    {
+      "name": "Modrooký samuraj",
+      "query": "Blue Eye Samurai",
+      "year": 2023,
+      "tmdb_type": "tv",
+      "seen": [1],
+      "rating": 5
+    },
+    {
+      "name": "Zaklínač: Vlčí sen",
+      "query": "The Witcher: Nightmare of the Wolf",
+      "year": 2021,
+      "tmdb_type": "movie",
+      "seen": [],
+      "rating": 4
+    }
+  ]
+}
