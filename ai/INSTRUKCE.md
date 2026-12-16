@@ -54,14 +54,30 @@ Piš česky, krátce a věcně. Nic jiného v repozitáři neměň.
      - západní dílo z TMDB: `{ "tmdb_type": "movie", "tmdb_id": 1203329 }` (id ověř na themoviedb.org).
      Bez ověřeného id `add` vynech.
    - Dílo, které už je v přehledu pod jiným názvem, nepřidávej.
-5. Tipy z `existing_suggestions` nech v souboru, pokud nejsou zastaralé. Hodnocení z `reviews` neměň,
+5. **Screenshoty z ČSFD** (`inbox_screenshots`): Milda je nahrává z appky. U každého obrázku (otevři ho
+   nástrojem pro čtení souborů) zjisti název díla, rok a jeho hodnocení v hvězdičkách (0–5, „odpad!“ = 0).
+   Najdi dílo na AniListu (dotaz na graphql.anilist.co, ověř rok a formát; seriál vs. film podle ČSFD).
+   Když na AniListu není (západní produkce), najdi ho na TMDB a ověř `tmdb_id` na themoviedb.org.
+   Zapiš do `inbox` v `docs/ai.json`:
+   ```json
+   { "file": "inbox/2026-12-16T11-30-00-000Z-ab12.png", "title": "Chainsaw Man – The Movie: Reze Arc",
+     "stars": 4, "anilist_id": 171627 }
+   ```
+   - západní dílo místo `anilist_id`: `"tmdb_type": "tv"` nebo `"movie"`, `"tmdb_id"`, `"year"` a u seriálu
+     `"seasons": [1]` (které řady hodnotil, když to ze screenshotu jde poznat, jinak `[1]`).
+   - `stars` je 1–5; hodnocení 0 hvězd (odpad) zapiš jako 1.
+   - Když si nejsi jistý dílem nebo hodnocením, zapiš `"unclear": true` a do `"note"` co chybí.
+     Bot pak pošle Mildovi dotaz a obrázek nechá na příště.
+   - Do repozitáře kvůli tomu nic jiného neukládej, obrázky smaže bot po zapsání.
+   - Z `inbox` vyhoď položky, jejichž obrázek už v `inbox_screenshots` není (bot je zpracoval).
+6. Tipy z `existing_suggestions` nech v souboru, pokud nejsou zastaralé. Hodnocení z `reviews` neměň,
    leda by bylo zjevně špatně.
-6. Nastav `"updated"` na dnešní datum a čas v UTC (ISO 8601) a spusť `python bot/ai_todo.py --check`.
+7. Nastav `"updated"` na dnešní datum a čas v UTC (ISO 8601) a spusť `python bot/ai_todo.py --check`.
    Opravuj, dokud nevypíše `OK`.
-7. Ulož jen `docs/ai.json`: `git add docs/ai.json && git commit -m "AI kontrola: <datum>"`
+8. Ulož jen `docs/ai.json`: `git add docs/ai.json && git commit -m "AI kontrola: <datum>"`
    a pošli ho na větev `claude/ai-kontrola`: `git push -f origin claude/ai-kontrola`. Do `main` nic neposílej.
    Workflow bota si soubor z větve `claude/ai-kontrola` vezme sám.
-8. Na závěr napiš krátké shrnutí: kolik dílů jsi posoudil, co se skrylo a jaké jsou nové tipy.
+9. Na závěr napiš krátké shrnutí: kolik dílů jsi posoudil, co se skrylo, jaké jsou nové tipy a co jsi přečetl ze screenshotů.
 
 ## Tvar souboru `docs/ai.json`
 

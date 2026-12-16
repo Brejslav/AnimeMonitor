@@ -20,10 +20,12 @@
       <button data-filter="sleeping">Uspané</button>
     </div>
     <input id="search" type="search" placeholder="Hledat název…">
+    <button id="add-btn" title="Přidat, co jsem viděl">+ Viděl jsem</button>
     <button id="settings-btn" class="ghost" title="Nastavení">⚙</button>
   </nav>
 
   <p id="save-status" class="muted" hidden></p>
+  <section id="pending" class="card tips" hidden></section>
   <section id="tips" class="card tips" hidden></section>
   <main id="list"></main>
 
@@ -38,9 +40,60 @@
         <li>Vygenerovaný klíč vlož sem.</li>
       </ol>
       <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
+      <h3>AniList</h3>
+      <p id="anilist-state" class="muted"></p>
+      <p><button type="button" id="anilist-login" class="ghost">Přihlásit k AniListu</button></p>
+      <details id="anilist-secret" hidden>
+        <summary>Token pro páteční zápis ze screenshotů</summary>
+        <p>Aby bot mohl v pátek zapsat hodnocení ze screenshotů, ulož tenhle token jednou na GitHubu:
+          <a href="https://github.com/Brejslav/AnimeMonitor/settings/secrets/actions/new" target="_blank" rel="noopener">nový secret</a>,
+          Name: <b>ANILIST_TOKEN</b>, Secret: vlož zkopírovaný token.</p>
+        <p><button type="button" id="anilist-copy" class="ghost">Zkopírovat token</button></p>
+      </details>
+      <details>
+        <summary>Jednorázové nastavení přihlášení</summary>
+        <ol>
+          <li>Na <a href="https://anilist.co/settings/developer" target="_blank" rel="noopener">AniList → Developer</a> klikni na <b>Create New Client</b>.</li>
+          <li>Name: <b>AnimeMonitor</b>, Redirect URL: <b>https://brejslav.github.io/AnimeMonitor/</b>.</li>
+          <li>Číslo <b>ID</b> klienta vlož sem a ulož:</li>
+        </ol>
+        <input id="anilist-client" inputmode="numeric" placeholder="ID klienta, např. 12345" autocomplete="off">
+      </details>
+      <h3>TMDB (západní díla)</h3>
+      <p class="muted">Pro hledání seriálů a filmů, které nejsou na AniListu. Vlož <b>API Read Access Token</b> z
+        <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org</a>. Zůstane jen v tomto prohlížeči.</p>
+      <input id="tmdb-token" type="password" placeholder="eyJ…" autocomplete="off">
       <menu>
         <button value="cancel" class="ghost">Zavřít</button>
         <button id="save-token" value="save">Uložit</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="add">
+    <form method="dialog">
+      <h2>Viděl jsem</h2>
+      <div class="filters" id="add-source">
+        <button type="button" data-src="anilist" class="active">Anime (AniList)</button>
+        <button type="button" data-src="tmdb">Západní (TMDB)</button>
+        <button type="button" data-src="shot">Screenshot z ČSFD</button>
+      </div>
+      <div id="add-shot" hidden>
+        <p class="muted">Nahraj screenshot svého hodnocení z ČSFD (klidně víc najednou). V pátek ho přečte AI,
+          zapíše hodnocení na AniList (nebo do západních děl) a přidá to do sledování.</p>
+        <input id="add-file" type="file" accept="image/*" multiple>
+      </div>
+      <input id="add-query" type="search" placeholder="Název…" autocomplete="off">
+      <ul id="add-results" class="results"></ul>
+      <div id="add-pick" hidden>
+        <p><b id="add-title"></b></p>
+        <p class="rate">Hodnocení: <span id="add-stars"></span></p>
+        <p id="add-seasons-row" hidden>Viděl jsem řady: <input id="add-seasons" placeholder="1, 2" style="width:8em"></p>
+      </div>
+      <p id="add-status" class="muted"></p>
+      <menu>
+        <button value="cancel" class="ghost">Zavřít</button>
+        <button type="button" id="add-save" disabled>Uložit</button>
       </menu>
     </form>
   </dialog>

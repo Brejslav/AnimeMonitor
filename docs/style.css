@@ -60,3 +60,12 @@ li.tip { padding: 4px 0; }
   animation: glow 1.6s ease-in-out infinite; }
 li.changed { background: color-mix(in srgb, #ff4d6d 10%, transparent); border-radius: 6px; padding: 2px 4px; }
 @keyframes glow { 50% { box-shadow: 0 0 2px 0 rgba(255, 77, 109, .4); } }
+#add { width: min(520px, 94vw); }
+#add .filters { margin-bottom: 8px; }
+ul.results { list-style: none; padding: 0; margin: 8px 0; max-height: 320px; overflow: auto; display: grid; gap: 4px; }
+ul.results li { display: flex; gap: 10px; align-items: center; padding: 4px; border-radius: 8px; cursor: pointer; }
+ul.results li:hover, ul.results li.active { background: var(--line); }
+ul.results img { width: 36px; height: 52px; object-fit: cover; border-radius: 4px; background: var(--line); }
+.rate button { padding: 0 4px; border: 0; background: none; font-size: 22px; color: #e0a800; }
+dialog h3 { margin: 16px 0 4px; font-size: 15px; }
+img.thumb { width: 64px; height: 40px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); }

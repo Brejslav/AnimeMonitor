@@ -55,3 +55,12 @@ Každý pátek v 11:00 (hodinu před botem) spustí naplánovaná úloha v Claud
 - U dílů, které AI označila, je přímo vidět proč (např. „Kinosestřih 1. řady“). Sestřih něčeho, co jsi neviděl, zůstává vidět s poznámkou.
 - Svítící tečka u franšízy, složky a dílu znamená změnu od tvé poslední návštěvy (kromě „Viděl jsem“). Rozkliknutím složky zhasne.
   Co jsi už viděl, si pamatuje každý prohlížeč zvlášť.
+
+## Přidání zhlédnutého díla
+
+V appce tlačítko **+ Viděl jsem**:
+
+- **Anime (AniList):** najdi název, klikni hvězdičky a Uložit. Zapíše se hned na AniList (jednou se přihlas v ⚙).
+- **Západní (TMDB):** totéž pro díla mimo AniList, uloží se do `western` (potřebuje token z TMDB v ⚙).
+- **Screenshot z ČSFD:** nahraj screenshot hodnocení. V pátek ho přečte AI kontrola a bot (`bot/inbox.py`)
+  zapíše hodnocení na AniList nebo do západních děl. Pro AniList potřebuje secret `ANILIST_TOKEN` (návod v ⚙).

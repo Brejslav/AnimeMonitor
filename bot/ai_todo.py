@@ -29,10 +29,14 @@ def todo():
         old = m.load_json(m.DATA_FILE, {}).get("franchises", [])
         franchises += [f for f in old if f.get("source") == "TMDB"]
     reviewed = ai.get("reviews", {})
+    done = m.load_json(m.ROOT / "state" / "inbox_done.json", {})
+    inbox = sorted(str(p.relative_to(m.ROOT)) for p in (m.ROOT / "inbox").glob("*")
+                   if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
     prefs = settings.get("franchises", {})
     out = {"to_review": [], "franchises": [], "existing_suggestions": ai.get("suggestions", []),
            "dismissed_suggestions": settings.get("dismissed_suggestions", []),
-           "added_suggestions": settings.get("added_suggestions", [])}
+           "added_suggestions": settings.get("added_suggestions", []),
+           "inbox_screenshots": [f for f in inbox if f not in done]}
     for f in franchises:
         watch = prefs.get(f["key"], {}).get("watch", True)
         out["franchises"].append({
@@ -72,6 +76,15 @@ def check():
             if add and not (isinstance(add.get("anilist_id"), int) or (
                     add.get("tmdb_type") in ("tv", "movie") and isinstance(add.get("tmdb_id"), int))):
                 errors.append(f"tip {s.get('id')}: add potřebuje anilist_id, nebo tmdb_type tv/movie a tmdb_id")
+        for i in ai.get("inbox", []):
+            if not i.get("file") or not i.get("title"):
+                errors.append(f"inbox {i}: chybí file nebo title")
+            elif not i.get("unclear") and not (
+                    isinstance(i.get("anilist_id"), int) or (i.get("tmdb_type") in ("tv", "movie")
+                                                             and isinstance(i.get("tmdb_id"), int))):
+                errors.append(f"inbox {i['file']}: potřebuje anilist_id, nebo tmdb_type a tmdb_id (jinak unclear)")
+            elif not i.get("unclear") and i.get("stars") not in (1, 2, 3, 4, 5):
+                errors.append(f"inbox {i['file']}: stars musí být 1–5")
     for e in errors:
         print(e, file=sys.stderr)
     print("OK" if not errors else f"{len(errors)} chyb")
