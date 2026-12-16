@@ -232,7 +232,7 @@ $("#list").addEventListener("toggle", (ev) => {
   if (card && !card.querySelector("details summary .dot")) card.querySelector("h2 .dot")?.remove();
 }, true);
 
-document.querySelectorAll(".filters button").forEach((b) => b.classList.toggle("active", b.dataset.filter === filter));
+document.querySelectorAll(".toolbar .filters button").forEach((b) => b.classList.toggle("active", b.dataset.filter === filter));
 }
 
 $("#list").addEventListener("click", (ev) => {
@@ -279,15 +279,190 @@ $("#list").addEventListener("toggle", (ev) => {
   if (card && !card.querySelector("details summary .dot")) card.querySelector("h2 .dot")?.remove();
 }, true);
 
-document.querySelectorAll(".filters button").forEach((b) => b.addEventListener("click", () => { filter = b.dataset.filter; render(); }));
+document.querySelectorAll(".toolbar .filters button").forEach((b) => b.addEventListener("click", () => { filter = b.dataset.filter; render(); }));
 $("#search").addEventListener("input", (ev) => { query = ev.target.value.trim().toLowerCase(); render(); });
-$("#settings-btn").addEventListener("click", () => { $("#token").value = token(); $("#settings").showModal(); });
+$("#settings-btn").addEventListener("click", () => {
+  $("#token").value = token();
+  $("#tmdb-token").value = localStorage.getItem("tmdb_token") || "";
+  $("#anilist-client").value = anilistClient();
+  $("#anilist-state").textContent = localStorage.getItem("al_token")
+    ? "Přihlášeno. Appka umí zapisovat hodnocení na tvůj AniList." : "Nepřihlášeno.";
+  $("#anilist-secret").hidden = !localStorage.getItem("al_token");
+  $("#settings").showModal();
+});
+$("#anilist-copy").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(localStorage.getItem("al_token") || "");
+  $("#anilist-copy").textContent = "Zkopírováno";
+});
+$("#anilist-login").addEventListener("click", () => {
+  const id = $("#anilist-client").value.trim() || anilistClient();
+  if (!id) { $("#anilist-state").textContent = "Nejdřív v jednorázovém nastavení vlož ID klienta."; return; }
+  localStorage.setItem("al_client", id);
+  location.href = `https://anilist.co/api/v2/oauth/authorize?client_id=${encodeURIComponent(id)}&response_type=token`;
+});
 $("#settings").addEventListener("close", async () => {
   if ($("#settings").returnValue !== "save") return;
   localStorage.setItem("gh_token", $("#token").value.trim());
+  localStorage.setItem("tmdb_token", $("#tmdb-token").value.trim());
+  const client = $("#anilist-client").value.trim();
+  if (client) localStorage.setItem("al_client", client);
   await loadSettings();
   status(token() ? "Klíč uložen." : "");
   render();
+});
+
+// ---------------------------------------------------------------- "Viděl jsem" (add a watched title)
+
+function anilistClient() { return localStorage.getItem("al_client") || String(settings.anilist_client_id || ""); }
+
+// AniList login comes back as #access_token=… on this page.
+(function takeAnilistToken() {
+  const m = location.hash.match(/access_token=([^&]+)/);
+  if (!m) return;
+  localStorage.setItem("al_token", decodeURIComponent(m[1]));
+  history.replaceState(null, "", location.pathname + location.search);
+  setTimeout(() => status("Přihlášeno k AniListu."), 0);
+})();
+
+async function anilistQuery(query, variables, auth) {
+  const headers = { "Content-Type": "application/json", Accept: "application/json" };
+  if (auth) headers.Authorization = `Bearer ${localStorage.getItem("al_token")}`;
+  const r = await fetch("https://graphql.anilist.co", { method: "POST", headers, body: JSON.stringify({ query, variables }) });
+  const j = await r.json();
+  if (j.errors) throw new Error(j.errors.map((e) => e.message).join(", "));
+  return j.data;
+}
+
+async function tmdbGet(path) {
+  const r = await fetch(`https://api.themoviedb.org/3${path}`, {
+    headers: { Authorization: `Bearer ${localStorage.getItem("tmdb_token")}`, Accept: "application/json" } });
+  if (!r.ok) throw new Error(`TMDB HTTP ${r.status}`);
+  return r.json();
+}
+
+const add = { src: "anilist", results: [], pick: null, stars: 0, timer: null };
+
+function addStatus(msg) { $("#add-status").textContent = msg || ""; }
+
+function renderStars() {
+  $("#add-stars").innerHTML = [1, 2, 3, 4, 5].map((n) =>
+    `<button type="button" data-star="${n}" title="${n}/5">${n <= add.stars ? "★" : "☆"}</button>`).join("");
+  $("#add-save").disabled = !(add.pick && add.stars);
+}
+
+function renderResults() {
+  $("#add-results").innerHTML = add.results.map((r, i) => `<li data-i="${i}" class="${add.pick === r ? "active" : ""}">
+    ${r.img ? `<img src="${esc(r.img)}" alt="">` : `<img alt="">`}
+    <span><b>${esc(r.title)}</b><br><span class="muted">${esc(r.sub)}</span></span></li>`).join("");
+}
+
+async function search() {
+  const q = $("#add-query").value.trim();
+  add.results = []; add.pick = null; $("#add-pick").hidden = true; renderStars();
+  if (q.length < 2) { renderResults(); return; }
+  addStatus("Hledám…");
+  try {
+    if (add.src === "anilist") {
+      const d = await anilistQuery(`query ($s: String) { Page(perPage: 10) { media(search: $s, type: ANIME, sort: SEARCH_MATCH) {
+        id format title { romaji english } startDate { year } coverImage { medium } } } }`, { s: q });
+      add.results = d.Page.media.map((m) => ({ src: "anilist", id: m.id, title: m.title.english || m.title.romaji,
+        sub: [m.title.english && m.title.romaji, m.format, m.startDate?.year].filter(Boolean).join(" · "), img: m.coverImage?.medium }));
+    } else {
+      if (!localStorage.getItem("tmdb_token")) { addStatus("Nejdřív vlož v nastavení (⚙) token z TMDB."); return; }
+      const d = await tmdbGet(`/search/multi?language=cs-CZ&query=${encodeURIComponent(q)}`);
+      add.results = d.results.filter((r) => r.media_type === "tv" || r.media_type === "movie").slice(0, 10).map((r) => ({
+        src: "tmdb", type: r.media_type, id: r.id, title: r.name || r.title,
+        query: r.original_name || r.original_title || r.name || r.title,
+        year: Number((r.first_air_date || r.release_date || "").slice(0, 4)) || null,
+        sub: [r.media_type === "tv" ? "seriál" : "film", (r.first_air_date || r.release_date || "").slice(0, 4)].filter(Boolean).join(" · "),
+        img: r.poster_path ? `https://image.tmdb.org/t/p/w92${r.poster_path}` : null }));
+    }
+    addStatus(add.results.length ? "" : "Nic nenalezeno.");
+  } catch (e) { addStatus(`Hledání selhalo: ${e.message}`); }
+  renderResults();
+}
+
+async function saveAdd() {
+  const r = add.pick;
+  if (!r || !add.stars) return;
+  $("#add-save").disabled = true;
+  try {
+    if (r.src === "anilist") {
+      if (!localStorage.getItem("al_token")) { addStatus("Nejdřív se v nastavení (⚙) přihlas k AniListu."); return; }
+      await anilistQuery(`mutation ($id: Int, $score: Int) { SaveMediaListEntry(mediaId: $id, status: COMPLETED, scoreRaw: $score) { id } }`,
+        { id: r.id, score: add.stars * 20 }, true);
+      addStatus(`Zapsáno na AniList: ${r.title}, ${add.stars}/5. Do přehledu se dostane při příští kontrole.`);
+    } else {
+      if (!token()) { addStatus("Pro uložení západního díla vlož v nastavení (⚙) klíč z GitHubu."); return; }
+      const seasons = r.type === "tv"
+        ? ($("#add-seasons").value.match(/\d+/g) || ["1"]).map(Number) : [];
+      settings.western ||= [];
+      const old = settings.western.find((w) => w.tmdb_type === r.type && w.tmdb_id === r.id);
+      if (old) { old.rating = add.stars; if (r.type === "tv") old.seen = [...new Set([...(old.seen || []), ...seasons])]; }
+      else settings.western.push({ name: r.title, query: r.query, year: r.year, tmdb_type: r.type, tmdb_id: r.id, seen: seasons, rating: add.stars });
+      scheduleSave();
+      addStatus(`Přidáno do sledování: ${r.title}, ${add.stars}/5. Do přehledu se dostane při příští kontrole.`);
+    }
+    add.pick = null; add.stars = 0; $("#add-pick").hidden = true; renderResults();
+  } catch (e) {
+    addStatus(`Uložení selhalo: ${e.message}`);
+    $("#add-save").disabled = false;
+  }
+}
+
+$("#add-btn").addEventListener("click", () => { addStatus(""); $("#add").showModal(); $("#add-query").focus(); });
+$("#add-query").addEventListener("input", () => { clearTimeout(add.timer); add.timer = setTimeout(search, 400); });
+$("#add-source").addEventListener("click", (ev) => {
+  const src = ev.target.dataset?.src;
+  if (!src) return;
+  add.src = src;
+  document.querySelectorAll("#add-source button").forEach((b) => b.classList.toggle("active", b.dataset.src === src));
+  const shot = src === "shot";
+  $("#add-shot").hidden = !shot;
+  $("#add-query").hidden = shot;
+  $("#add-results").hidden = shot;
+  $("#add-save").hidden = shot;
+  if (shot) { $("#add-pick").hidden = true; addStatus(""); return; }
+  search();
+});
+$("#add-results").addEventListener("click", (ev) => {
+  const li = ev.target.closest("li");
+  if (!li) return;
+  add.pick = add.results[Number(li.dataset.i)];
+  $("#add-title").textContent = `${add.pick.title} (${add.pick.sub})`;
+  $("#add-seasons-row").hidden = add.pick.type !== "tv";
+  $("#add-pick").hidden = false;
+  renderResults(); renderStars();
+});
+$("#add-stars").addEventListener("click", (ev) => { const n = ev.target.dataset?.star; if (n) { add.stars = Number(n); renderStars(); } });
+$("#add-save").addEventListener("click", saveAdd);
+
+// Screenshots go to inbox/ in the repo; the Friday AI check reads them.
+async function uploadShot(file) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  const ext = (file.name.match(/\.(png|jpe?g|webp)$/i)?.[1] || "png").toLowerCase();
+  const name = `inbox/${new Date().toISOString().replace(/[:.]/g, "-")}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${name}`, {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${token()}`, Accept: "application/vnd.github+json" },
+    body: JSON.stringify({ message: "Screenshot hodnocení z ČSFD", content: btoa(bin) }),
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+}
+
+$("#add-file").addEventListener("change", async (ev) => {
+  const files = [...ev.target.files];
+  if (!files.length) return;
+  if (!token()) { addStatus("Pro nahrání vlož v nastavení (⚙) klíč z GitHubu."); return; }
+  let ok = 0;
+  for (const f of files) {
+    addStatus(`Nahrávám ${ok + 1}/${files.length}…`);
+    try { await uploadShot(f); ok++; } catch (e) { addStatus(`Nahrání ${f.name} selhalo: ${e.message}`); return; }
+  }
+  ev.target.value = "";
+  addStatus(`Nahráno ${ok}. V pátek to AI přečte a zapíše, výsledek uvidíš v přehledu.`);
 });
 
 (async function init() {
