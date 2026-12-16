@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T10:18+00:00",
+  "updated": "2026-12-16T10:37+00:00",
   "franchises": [
     {
       "key": "al-16498",
@@ -97,10 +97,10 @@
     },
     {
       "key": "al-10218",
-      "title": "Berserk (2016)",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21560-6iifjdssfebJ.jpg",
+      "title": "Berserk: The Golden Age Arc - Memorial Edition",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx155011-dCGHIBUyI2km.jpg",
       "source": "AniList",
-      "url": "https://anilist.co/anime/21560",
+      "url": "https://anilist.co/anime/155011",
       "my_score": 4.0,
       "entries": [
         {
@@ -826,6 +826,40 @@
       ]
     },
     {
+      "key": "tmdb-tv-225180",
+      "title": "Modrooký samuraj",
+      "cover": "https://image.tmdb.org/t/p/w342/fXm3JT4WLQVnwukdvghtAblc1wc.jpg",
+      "source": "TMDB",
+      "url": "https://www.themoviedb.org/tv/225180",
+      "my_score": 5,
+      "entries": [
+        {
+          "id": "tmdb-tv-225180-s1",
+          "title": "Modrooký samuraj: 1. řada",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "3. 11. 2023",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://www.themoviedb.org/tv/225180/season/1"
+        },
+        {
+          "id": "tmdb-tv-225180-s2",
+          "title": "Modrooký samuraj: 2. řada",
+          "format": "seriál",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "19. 1. 2027",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://www.themoviedb.org/tv/225180/season/2"
+        }
+      ]
+    },
+    {
       "key": "al-20",
       "title": "Naruto",
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20-dE6UHbFFg1A5.jpg",
@@ -1288,6 +1322,28 @@
           "is_new": true,
           "my_score": null,
           "url": "https://anilist.co/anime/213702"
+        }
+      ]
+    },
+    {
+      "key": "tmdb-movie-666243",
+      "title": "Zaklínač: Vlčí sen",
+      "cover": "https://image.tmdb.org/t/p/w342/cAqgoom3S5kvQuoJmFOSWWNKo78.jpg",
+      "source": "TMDB",
+      "url": "https://www.themoviedb.org/movie/666243",
+      "my_score": 4,
+      "entries": [
+        {
+          "id": "tmdb-movie-666243",
+          "title": "Zaklínač: Vlčí sen",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "22. 8. 2021",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://www.themoviedb.org/movie/666243"
         }
       ]
     }
