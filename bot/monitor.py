@@ -413,6 +413,46 @@ def build_tmdb_franchise(item, token):
     }
 
 
+def vod_date(movie_id, token):
+    """First digital (VOD) release of a TMDB film: Czech date if known, else US, else earliest."""
+    res = tmdb(f"/movie/{movie_id}/release_dates", token).get("results", [])
+    by_country = {}
+    for c in res:
+        dates = sorted(r["release_date"][:10] for r in c.get("release_dates", []) if r.get("type") == 4)
+        if dates:
+            by_country[c["iso_3166_1"]] = dates[0]
+    if not by_country:
+        return None
+    return by_country.get("CZ") or by_country.get("US") or min(by_country.values())
+
+
+def add_vod_dates(franchises, token):
+    """Unseen recent or upcoming films get "vod" (digital release) from TMDB."""
+    for f in franchises:
+        for e in f["entries"]:
+            if e["seen"] or e["format"] != "film" or not e["is_new"]:
+                continue
+            try:
+                if e["id"].startswith("tmdb-movie-"):
+                    mid = int(e["id"].rsplit("-", 1)[1])
+                else:
+                    year = e["date"].rsplit(" ", 1)[-1]
+                    if not year.isdigit():
+                        continue  # no year yet: too easy to match the wrong film
+                    found = tmdb("/search/movie", token, query=e["title"],
+                                 primary_release_year=year).get("results", [])
+                    found = [x for x in found if (x.get("release_date") or "")[:4] == year]
+                    if not found:
+                        continue
+                    mid = found[0]["id"]
+                d = vod_date(mid, token)
+            except Exception as ex:  # VOD date is a bonus, never fail the run
+                log(f"TMDB VOD lookup failed for {e['title']}: {ex}")
+                continue
+            if d:
+                e["vod"] = tmdb_date(d)
+
+
 # ---------------------------------------------------------------- notify
 
 def is_hidden(eid, settings, ai):
@@ -444,8 +484,9 @@ def news_of(franchises, settings, ai=None):
             if not e.get("is_new") or is_hidden(e["id"], settings, ai):
                 continue
             news[e["id"]] = {
-                "state": f"{e['status']}|{e['date']}",
-                "line": f"{f['title']}: {e['title']} ({e['format']}) – {e['status_cz']}, {e['date']}",
+                "state": f"{e['status']}|{e['date']}" + (f"|vod {e['vod']}" if e.get("vod") else ""),
+                "line": f"{f['title']}: {e['title']} ({e['format']}) – {e['status_cz']}, {e['date']}"
+                        + (f", VOD {e['vod']}" if e.get("vod") else ""),
                 "priority": p.get("priority", False),
             }
     for sug in open_suggestions(ai, settings):
@@ -538,7 +579,7 @@ def stamp_changes(franchises, ai, now):
     new = {}
     for f in franchises:
         for e in f["entries"]:
-            fp = "|".join(str(x) for x in (e["status"], e["date"], e["is_new"], e["seen"],
+            fp = "|".join(str(x) for x in (e["status"], e["date"], e.get("vod", ""), e["is_new"], e["seen"],
                                             reviews.get(e["id"], {}).get("verdict", "")))
             prev = (old or {}).get(e["id"])
             if prev and prev["fp"] == fp:
@@ -558,6 +599,7 @@ def main():
     franchises = collect(settings, token)
     if token:
         save_json(SETTINGS_FILE, settings)  # keeps resolved tmdb_id values
+        add_vod_dates(franchises, token)
 
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     ai = load_json(AI_FILE, {})

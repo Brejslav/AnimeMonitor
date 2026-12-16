@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Daily 9:00 (Prague) check: WhatsApp "Dnes vychází: …" for titles released today.
+"""Daily 9:00 (Prague) check: WhatsApp "Dnes vychází: …".
 
-Uses the data from the weekly run (docs/data.json). Only entries with an exact
-date ("d. m. yyyy") count. Sends each title once (state/released.json).
+Reports the start of a series (not every episode), a film's premiere and a film's
+VOD release. Uses the data from the weekly run (docs/data.json); only exact dates
+("d. m. yyyy") count. Each event is sent once (state/released.json).
 """
 from __future__ import annotations
 
@@ -45,13 +46,21 @@ def main():
         if not p.get("watch", True):
             continue
         for e in f["entries"]:
-            if e["seen"] or e["id"] in sent or m.is_hidden(e["id"], settings, ai):
+            if e["seen"] or m.is_hidden(e["id"], settings, ai):
                 continue
-            if exact_date(e["date"]) != today:
+            if exact_date(e["date"]) == today:
+                what = "film v kinech (premiéra)" if e["format"] == "film" else f"{e['format']}, začíná vycházet"
+                key = e["id"]
+            elif e.get("vod") and exact_date(e["vod"]) == today:
+                what = "film vychází na VOD"
+                key = e["id"] + "-vod"
+            else:
                 continue
-            sent[e["id"]] = today
+            if key in sent:
+                continue
+            sent[key] = today
             lines.append((not p.get("priority", False),
-                          ("⭐ " if p.get("priority") else "• ") + f"{f['title']}: {e['title']} ({e['format']})"))
+                          ("⭐ " if p.get("priority") else "• ") + f"{f['title']}: {e['title']} – {what}"))
     if not lines:
         m.log(f"{today}: nothing released today")
         return
