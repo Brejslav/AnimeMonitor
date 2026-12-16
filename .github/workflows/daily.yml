@@ -1,0 +1,38 @@
+name: Denní upozornění na vydání
+
+on:
+  schedule:
+    # 9:00 v Praze. GitHub počítá v UTC: v létě je 9:00 = 7:00 UTC, v zimě 8:00 UTC.
+    # Spouští se v obou časech, skript sám přeskočí běh před devátou.
+    - cron: "0 7 * * *"
+    - cron: "0 8 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  today:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Co dnes vychází
+        env:
+          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+        run: python bot/daily.py
+      - name: Uložit, co už bylo hlášeno
+        run: |
+          git config user.name "AnimeMonitor bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f state/released.json ]; then git add state/released.json; fi
+          git diff --cached --quiet || git commit -m "Denní upozornění: hlášená vydání"
+          git pull --rebase
+          git push

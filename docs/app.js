@@ -142,6 +142,7 @@ function entryRow(e) {
     <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>
     <span class="muted">${esc(e.format)}</span>
     ${e.seen ? stars(e.my_score) : `<span class="date">${esc(e.date)}</span>`}
+    ${!e.seen && e.vod ? `<span class="muted">VOD ${esc(e.vod)}</span>` : ""}
     ${!e.seen && review(e) && review(e).verdict !== "ok" ? `<span class="ai ${esc(review(e).verdict)}" title="${esc(review(e).note)}">AI: ${esc(VERDICT_CZ[review(e).verdict] || review(e).verdict)}</span>` : ""}
     ${e.seen ? "" : `<button class="ghost small" data-hide="${esc(e.id)}" title="${isHidden(e) ? "Vrátit zpět" : "Skrýt (sestřih, nekánon…)"}">${isHidden(e) ? "vrátit" : "skrýt"}</button>`}
     ${why ? `<span class="why">${esc(why)}</span>` : ""}
