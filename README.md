@@ -16,6 +16,7 @@ Jednou týdně (pátek 12:00) bot projde můj seznam na AniListu, najde navazuj�
 | `docs/ai.json` | Týdenní AI kontrola: štítky sestřih/nekánon/spin-off a tipy na chybějící navázání |
 | `ai/INSTRUKCE.md` | Postup pro AI kontrolu (naplánovaná úloha v Claude, pátek 11:00) |
 | `bot/ai_todo.py` | Pomocník pro AI kontrolu: co posoudit, kontrola souboru `docs/ai.json` |
+| `state/changes.json` | Kdy se který díl naposledy změnil (pro svítící tečky v appce) |
 | `state/notified.json` | Co už bot hlásil, aby nepsal dvakrát totéž |
 | `.github/workflows/monitor.yml` | Spouštění každý pátek ve 12:00 (a ručně tlačítkem) |
 
@@ -49,3 +50,6 @@ Každý pátek v 11:00 (hodinu před botem) spustí naplánovaná úloha v Claud
 
 - Sestřihy a nekánon se samy skryjí a bot o nich nepíše. V appce je najdeš pod „Skryté“ a tlačítkem *vrátit* je ukážeš.
 - Tipy na chybějící navázání jsou v kartě franšízy. *Přidat* ho dá do sledování, *nezajímá* ho schová natrvalo.
+- U dílů, které AI označila, je přímo vidět proč (např. „Kinosestřih 1. řady“). Sestřih něčeho, co jsi neviděl, zůstává vidět s poznámkou.
+- Svítící tečka u franšízy, složky a dílu znamená změnu od tvé poslední návštěvy (kromě „Viděl jsem“). Rozkliknutím složky zhasne.
+  Co jsi už viděl, si pamatuje každý prohlížeč zvlášť.

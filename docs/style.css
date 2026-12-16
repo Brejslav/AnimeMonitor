@@ -54,3 +54,9 @@ button.small { padding: 0 8px; font-size: 12px; color: var(--muted); }
 li.tip { padding: 4px 0; }
 .tips { display: block; margin-bottom: 12px; }
 .tips h2 { margin: 0; font-size: 16px; }
+.why { font-size: 12px; color: var(--muted); font-style: italic; flex-basis: 100%; padding-left: 4px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff4d6d;
+  box-shadow: 0 0 6px 2px rgba(255, 77, 109, .7); margin-right: 6px; vertical-align: middle;
+  animation: glow 1.6s ease-in-out infinite; }
+li.changed { background: color-mix(in srgb, #ff4d6d 10%, transparent); border-radius: 6px; padding: 2px 4px; }
+@keyframes glow { 50% { box-shadow: 0 0 2px 0 rgba(255, 77, 109, .4); } }
