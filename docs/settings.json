@@ -8,7 +8,9 @@
       "query": "Blue Eye Samurai",
       "year": 2023,
       "tmdb_type": "tv",
-      "seen": [1],
+      "seen": [
+        1
+      ],
       "rating": 5
     },
     {
@@ -19,5 +21,6 @@
       "seen": [],
       "rating": 4
     }
-  ]
+  ],
+  "hidden_entries": []
 }

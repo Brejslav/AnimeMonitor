@@ -56,9 +56,10 @@ async function saveSettings() {
     status("Uloženo.");
   } else if (r.status === 409) {
     status("Nastavení se mezitím změnilo, načítám znovu…");
-    const mine = settings.franchises;
+    const mine = settings.franchises, myHidden = settings.hidden_entries;
     await loadSettings();
     settings.franchises = { ...settings.franchises, ...mine };
+    if (myHidden) settings.hidden_entries = myHidden;
     saveSettings();
   } else {
     status(`Uložení selhalo (HTTP ${r.status}).`);
@@ -81,8 +82,10 @@ function stars(n) {
   return `<span class="stars" title="Moje hodnocení ${n}/5">${"★".repeat(full)}${"☆".repeat(5 - full)}</span>`;
 }
 
-function news(f) { return f.entries.filter((e) => e.is_new); }
-function older(f) { return f.entries.filter((e) => !e.seen && !e.is_new); }
+const isHidden = (e) => (settings.hidden_entries || []).includes(e.id);
+function news(f) { return f.entries.filter((e) => e.is_new && !isHidden(e)); }
+function older(f) { return f.entries.filter((e) => !e.seen && !e.is_new && !isHidden(e)); }
+function hiddenOf(f) { return f.entries.filter(isHidden); }
 
 function visible(f) {
   const p = pref(f.key);
@@ -102,6 +105,7 @@ function entryRow(e) {
     <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>
     <span class="muted">${esc(e.format)}</span>
     ${e.seen ? stars(e.my_score) : `<span class="date">${esc(e.date)}</span>`}
+    ${e.seen ? "" : `<button class="ghost small" data-hide="${esc(e.id)}" title="${isHidden(e) ? "Vrátit zpět" : "Skrýt (sestřih, nekánon…)"}">${isHidden(e) ? "vrátit" : "skrýt"}</button>`}
   </li>`;
 }
 
@@ -110,6 +114,7 @@ function card(f) {
   const fresh = news(f);
   const seen = f.entries.filter((e) => e.seen);
   const old = older(f);
+  const hid = hiddenOf(f);
   return `<article class="card ${p.priority ? "priority" : ""} ${p.watch ? "" : "sleeping"}">
     ${f.cover ? `<img src="${esc(f.cover)}" alt="" loading="lazy">` : `<img alt="">`}
     <div>
@@ -122,6 +127,7 @@ function card(f) {
       </div>
       ${fresh.length ? `<ul class="entries">${fresh.map(entryRow).join("")}</ul>` : `<p class="muted">Žádné nové díly zatím nevíme.</p>`}
       ${old.length ? `<details><summary>Starší, co jsem neviděl (${old.length})</summary><ul class="entries">${old.map(entryRow).join("")}</ul></details>` : ""}
+      ${hid.length ? `<details><summary>Skryté (${hid.length})</summary><ul class="entries">${hid.map(entryRow).join("")}</ul></details>` : ""}
       ${seen.length ? `<details><summary>Viděl jsem (${seen.length})</summary><ul class="entries">${seen.map(entryRow).join("")}</ul></details>` : ""}
     </div>
   </article>`;
@@ -135,6 +141,15 @@ function render() {
   document.querySelectorAll(".filters button").forEach((b) => b.classList.toggle("active", b.dataset.filter === filter));
 }
 
+$("#list").addEventListener("click", (ev) => {
+  const id = ev.target.dataset?.hide;
+  if (!id) return;
+  const list = new Set(settings.hidden_entries || []);
+  list.has(id) ? list.delete(id) : list.add(id);
+  settings.hidden_entries = [...list];
+  scheduleSave();
+  render();
+});
 $("#list").addEventListener("change", (ev) => {
   const t = ev.target;
   if (!t.dataset.key) return;

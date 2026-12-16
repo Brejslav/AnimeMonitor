@@ -375,13 +375,14 @@ def build_tmdb_franchise(item, token):
 def news_of(franchises, settings):
     """Unseen entries in watched franchises, keyed by entry id → state string."""
     prefs = settings.get("franchises", {})
+    hidden = set(settings.get("hidden_entries", []))
     news = {}
     for f in franchises:
         p = prefs.get(f["key"], {})
         if not p.get("watch", True):
             continue
         for e in f["entries"]:
-            if not e.get("is_new"):
+            if not e.get("is_new") or e["id"] in hidden:
                 continue
             news[e["id"]] = {
                 "state": f"{e['status']}|{e['date']}",
