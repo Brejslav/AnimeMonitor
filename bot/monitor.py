@@ -414,7 +414,7 @@ def build_tmdb_franchise(item, token):
 
 
 def vod_date(movie_id, token):
-    """First digital (VOD) release of a TMDB film: Czech date if known, else US, else earliest."""
+    """First digital (VOD) release of a TMDB film, anywhere in the world."""
     res = tmdb(f"/movie/{movie_id}/release_dates", token).get("results", [])
     by_country = {}
     for c in res:
@@ -423,7 +423,7 @@ def vod_date(movie_id, token):
             by_country[c["iso_3166_1"]] = dates[0]
     if not by_country:
         return None
-    return by_country.get("CZ") or by_country.get("US") or min(by_country.values())
+    return min(by_country.values())
 
 
 def add_vod_dates(franchises, token):
