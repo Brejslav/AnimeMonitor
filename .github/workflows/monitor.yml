@@ -21,6 +21,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Převzít AI kontrolu z větve claude/ai-kontrola
+        run: |
+          if git fetch --depth=1 origin claude/ai-kontrola 2>/dev/null; then
+            git show FETCH_HEAD:docs/ai.json > /tmp/ai.json && python -m json.tool /tmp/ai.json > /dev/null \
+              && cp /tmp/ai.json docs/ai.json && echo "AI kontrola převzata" || echo "AI soubor je vadný, nechávám starý"
+          else
+            echo "Větev claude/ai-kontrola zatím neexistuje"
+          fi
       - name: Spustit bota
         env:
           TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
@@ -31,7 +39,7 @@ jobs:
         run: |
           git config user.name "AnimeMonitor bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data.json state/notified.json docs/settings.json
+          git add docs/data.json state/notified.json docs/settings.json docs/ai.json
           git diff --cached --quiet || git commit -m "Týdenní aktualizace dat"
           git pull --rebase
           git push

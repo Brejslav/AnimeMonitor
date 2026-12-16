@@ -13,6 +13,9 @@ Jednou týdně (pátek 12:00) bot projde můj seznam na AniListu, najde navazuj�
 | `bot/monitor.py` | Bot: AniList + TMDB → `docs/data.json`, WhatsApp při změně |
 | `docs/` | Appka (GitHub Pages): přehled, přepínače Sledovat a Priorita |
 | `docs/settings.json` | Moje nastavení: sledované franšízy, priority, západní díla |
+| `docs/ai.json` | Týdenní AI kontrola: štítky sestřih/nekánon/spin-off a tipy na chybějící navázání |
+| `ai/INSTRUKCE.md` | Postup pro AI kontrolu (naplánovaná úloha v Claude, pátek 11:00) |
+| `bot/ai_todo.py` | Pomocník pro AI kontrolu: co posoudit, kontrola souboru `docs/ai.json` |
 | `state/notified.json` | Co už bot hlásil, aby nepsal dvakrát totéž |
 | `.github/workflows/monitor.yml` | Spouštění každý pátek ve 12:00 (a ručně tlačítkem) |
 
@@ -38,3 +41,11 @@ Do `docs/settings.json`, sekce `western`, přidej:
 ```
 
 `tmdb_type` je `tv` pro seriál nebo `movie` pro film, `seen` jsou čísla zhlédnutých řad.
+
+## AI kontrola
+
+Každý pátek v 11:00 (hodinu před botem) spustí naplánovaná úloha v Claude kontrolu podle
+`ai/INSTRUKCE.md`. Výsledek pošle do větve `claude/ai-kontrola` a bot si ho při běhu převezme do `docs/ai.json`.
+
+- Sestřihy a nekánon se samy skryjí a bot o nich nepíše. V appce je najdeš pod „Skryté“ a tlačítkem *vrátit* je ukážeš.
+- Tipy na chybějící navázání jsou v kartě franšízy. *Přidat* ho dá do sledování, *nezajímá* ho schová natrvalo.

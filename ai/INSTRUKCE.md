@@ -1,0 +1,74 @@
+# Týdenní AI kontrola (pro Claude)
+
+Tuhle kontrolu spouští každý pátek ráno naplánovaná úloha v Claude (Mildovo předplatné Claude Pro),
+hodinu před botem. Výsledek je jediný soubor `docs/ai.json`. Bot podle něj nehlásí sestřihy a nekánon
+a appka u dílů ukazuje štítek od AI a tipy na chybějící navázání.
+
+Piš česky, krátce a věcně. Nic jiného v repozitáři neměň.
+
+## Postup
+
+1. Vytvoř si pracovní větev z aktuálního `main`: `git fetch origin main && git checkout -B claude/ai-kontrola origin/main`.
+2. Spusť `python bot/ai_todo.py > /tmp/todo.json` a přečti výstup:
+   - `to_review`: díly, které AI ještě neposuzovala.
+   - `franchises`: všechny franšízy, co Milda viděl a co v přehledu jsou.
+   - `existing_suggestions`, `dismissed_suggestions`, `added_suggestions`: dřívější tipy.
+3. **Posuď každý díl z `to_review`** a zapiš ho do `reviews` v `docs/ai.json` (klíč = `id`).
+   Když si nejsi jistý, ověř to webovým vyhledáváním (AniList, MyAnimeList, Wikipedie, oficiální web).
+   - `ok`: hlavní příběh, nová řada nebo film navazující na děj.
+   - `spinoff`: samostatný vedlejší příběh, prequel nebo spin-off se stejným světem. Zůstává vidět.
+   - `sestrih`: sestřih, rekapitulace, kompilační film, „Memorial / Recap / Digest“ verze. Skryje se.
+   - `nekanon`: nekánonický film nebo parodie, chibi/školní spin-off typu „Junior High“. Skryje se.
+   - `note`: jedna krátká věta proč, např. „Sestřih 1. řady do filmu.“ nebo „Původní příběh mimo manga kánon.“.
+   Filmy, které jsou jen sestřihem, ale mají nové scény, dej `sestrih` a nové scény zmiň v `note`.
+
+   **Mildova pravidla (mají přednost):**
+   - Sestřih skryj (`sestrih`) jen tehdy, když Milda viděl to, z čeho je sestříhaný (je v `seen` franšízy).
+     Pokud viděl jen ten sestřih nebo zdroj neviděl, dej `ok` a do `note` napiš, že jde o sestřih.
+   - Co Milda viděl nebo hodnotil, se nikdy neskrývá (to bot ani neposílá k posouzení).
+   - Reboot, remake nebo nová verze příběhu (např. Rebuild of Evangelion) je něco nového: `spinoff`, zůstává vidět.
+   - Samostatné kánonické filmy jsou `ok`. Skrývá se jen nekánon typu filmových vedlejších příběhů,
+     parodií a chibi verzí (`nekanon`). OVA a speciály bot nehlásí vůbec.
+4. **Hledej chybějící navázání** u každé franšízy z `franchises`, kde `watching` je `true`:
+   nové řady, filmy nebo spin-offy, které vyšly nebo byly ohlášené, ale v `seen` ani `unseen` nejsou.
+   Hlavně u děl ze zdroje `TMDB` (západní produkce, AniList je nezná) a u ohlášení, která
+   databáze ještě nemají. OVA, speciály a krátké bonusy nehlásit. Každý nález přidej do `suggestions`:
+   ```json
+   {
+     "id": "zaklinac-sireny-z-hlubin",
+     "franchise_key": "tmdb-movie-666243",
+     "franchise": "Zaklínač: Vlčí sen",
+     "title": "Zaklínač: Sirény z hlubin",
+     "note": "Animovaný film Netflixu z roku 2025, navazuje na svět Zaklínače.",
+     "url": "https://www.themoviedb.org/movie/1203329",
+     "add": { "tmdb_type": "movie", "tmdb_id": 1203329 }
+   }
+   ```
+   - `id`: krátké, stálé, malými písmeny bez diakritiky. Tip se stejným `id` už nikdy nepřidávej znovu,
+     ani když je v `dismissed_suggestions` nebo `added_suggestions`.
+   - `add` jen s ověřeným id, appka pak umí tip jedním kliknutím přidat do sledování:
+     - japonské anime z AniListu: `{ "anilist_id": 208192 }` (id ověř dotazem na graphql.anilist.co).
+       Typicky jde o díla, která na AniListu odkazují na franšízu jen jedním směrem, takže je bot nenajde.
+     - západní dílo z TMDB: `{ "tmdb_type": "movie", "tmdb_id": 1203329 }` (id ověř na themoviedb.org).
+     Bez ověřeného id `add` vynech.
+   - Dílo, které už je v přehledu pod jiným názvem, nepřidávej.
+5. Tipy z `existing_suggestions` nech v souboru, pokud nejsou zastaralé. Hodnocení z `reviews` neměň,
+   leda by bylo zjevně špatně.
+6. Nastav `"updated"` na dnešní datum a čas v UTC (ISO 8601) a spusť `python bot/ai_todo.py --check`.
+   Opravuj, dokud nevypíše `OK`.
+7. Ulož jen `docs/ai.json`: `git add docs/ai.json && git commit -m "AI kontrola: <datum>"`
+   a pošli ho na větev `claude/ai-kontrola`: `git push -f origin claude/ai-kontrola`. Do `main` nic neposílej.
+   Workflow bota si soubor z větve `claude/ai-kontrola` vezme sám.
+8. Na závěr napiš krátké shrnutí: kolik dílů jsi posoudil, co se skrylo a jaké jsou nové tipy.
+
+## Tvar souboru `docs/ai.json`
+
+```json
+{
+  "updated": "2026-12-18T10:00Z",
+  "reviews": {
+    "al-165253": { "title": "BOCCHI THE ROCK! Recap Part 1", "verdict": "sestrih", "note": "Sestřih 1. řady." }
+  },
+  "suggestions": []
+}
+```
