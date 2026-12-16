@@ -81,7 +81,8 @@ function stars(n) {
   return `<span class="stars" title="Moje hodnocení ${n}/5">${"★".repeat(full)}${"☆".repeat(5 - full)}</span>`;
 }
 
-function news(f) { return f.entries.filter((e) => !e.seen && e.status !== "CANCELLED"); }
+function news(f) { return f.entries.filter((e) => e.is_new); }
+function older(f) { return f.entries.filter((e) => !e.seen && !e.is_new); }
 
 function visible(f) {
   const p = pref(f.key);
@@ -108,6 +109,7 @@ function card(f) {
   const p = pref(f.key);
   const fresh = news(f);
   const seen = f.entries.filter((e) => e.seen);
+  const old = older(f);
   return `<article class="card ${p.priority ? "priority" : ""} ${p.watch ? "" : "sleeping"}">
     ${f.cover ? `<img src="${esc(f.cover)}" alt="" loading="lazy">` : `<img alt="">`}
     <div>
@@ -119,6 +121,7 @@ function card(f) {
         </div>
       </div>
       ${fresh.length ? `<ul class="entries">${fresh.map(entryRow).join("")}</ul>` : `<p class="muted">Žádné nové díly zatím nevíme.</p>`}
+      ${old.length ? `<details><summary>Starší, co jsem neviděl (${old.length})</summary><ul class="entries">${old.map(entryRow).join("")}</ul></details>` : ""}
       ${seen.length ? `<details><summary>Viděl jsem (${seen.length})</summary><ul class="entries">${seen.map(entryRow).join("")}</ul></details>` : ""}
     </div>
   </article>`;

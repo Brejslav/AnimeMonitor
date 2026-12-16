@@ -1,1 +1,1295 @@
-{"updated": null, "franchises": []}
+{
+  "updated": "2026-12-16T10:18+00:00",
+  "franchises": [
+    {
+      "key": "al-16498",
+      "title": "Attack on Titan",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16498-buvcRTBx4NSm.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/16498",
+      "my_score": 4.7,
+      "entries": [
+        {
+          "id": "al-16498",
+          "title": "Attack on Titan",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "7. 4. 2013",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/16498"
+        },
+        {
+          "id": "al-21281",
+          "title": "Attack on Titan: Junior High",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "4. 10. 2015",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/21281"
+        },
+        {
+          "id": "al-20958",
+          "title": "Attack on Titan Season 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "1. 4. 2017",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/20958"
+        },
+        {
+          "id": "al-99147",
+          "title": "Attack on Titan Season 3",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "23. 7. 2018",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/99147"
+        },
+        {
+          "id": "al-104578",
+          "title": "Attack on Titan Season 3 Part 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "29. 4. 2019",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/104578"
+        },
+        {
+          "id": "al-110277",
+          "title": "Attack on Titan Final Season",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "7. 12. 2020",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/110277"
+        },
+        {
+          "id": "al-131681",
+          "title": "Attack on Titan Final Season Part 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "10. 1. 2022",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/131681"
+        }
+      ]
+    },
+    {
+      "key": "al-10218",
+      "title": "Berserk (2016)",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21560-6iifjdssfebJ.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/21560",
+      "my_score": 4.0,
+      "entries": [
+        {
+          "id": "al-10218",
+          "title": "Berserk: The Golden Age Arc I - The Egg of the King",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "4. 2. 2012",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/10218"
+        },
+        {
+          "id": "al-12113",
+          "title": "Berserk: The Golden Age Arc II - The Battle for Doldrey",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "23. 6. 2012",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/12113"
+        },
+        {
+          "id": "al-12115",
+          "title": "Berserk: The Golden Age Arc III - The Advent",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "1. 2. 2013",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/12115"
+        },
+        {
+          "id": "al-21560",
+          "title": "Berserk (2016)",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "1. 7. 2016",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/21560"
+        },
+        {
+          "id": "al-97643",
+          "title": "Berserk 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "7. 4. 2017",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/97643"
+        },
+        {
+          "id": "al-155011",
+          "title": "Berserk: The Golden Age Arc - Memorial Edition",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "2. 10. 2022",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/155011"
+        }
+      ]
+    },
+    {
+      "key": "al-130003",
+      "title": "BOCCHI THE ROCK!",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx130003-HTDmeL4RGeJ4.png",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/130003",
+      "my_score": 5.0,
+      "entries": [
+        {
+          "id": "al-130003",
+          "title": "BOCCHI THE ROCK!",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "9. 10. 2022",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/130003"
+        },
+        {
+          "id": "al-165253",
+          "title": "BOCCHI THE ROCK! Recap Part 1",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "7. 6. 2024",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/165253"
+        },
+        {
+          "id": "al-171099",
+          "title": "BOCCHI THE ROCK! Recap Part 2",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "9. 8. 2024",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/171099"
+        },
+        {
+          "id": "al-219282",
+          "title": "Bocchi the Rock!: Hoshi no Ashiato",
+          "format": "film",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "2027",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/219282"
+        },
+        {
+          "id": "al-186712",
+          "title": "Bocchi the Rock! 2nd Season",
+          "format": "seriál",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "datum zatím neznámé",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/186712"
+        }
+      ]
+    },
+    {
+      "key": "al-141391",
+      "title": "Call of the Night",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141391-M3ZgUKTPENUk.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/141391",
+      "my_score": 5.0,
+      "entries": [
+        {
+          "id": "al-141391",
+          "title": "Call of the Night",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "8. 7. 2022",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/141391"
+        },
+        {
+          "id": "al-175914",
+          "title": "Call of the Night Season 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "4. 7. 2025",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/175914"
+        }
+      ]
+    },
+    {
+      "key": "al-127230",
+      "title": "Chainsaw Man",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx127230-DdP4vAdssLoz.png",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/127230",
+      "my_score": 5.0,
+      "entries": [
+        {
+          "id": "al-127230",
+          "title": "Chainsaw Man",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "12. 10. 2022",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/127230"
+        },
+        {
+          "id": "al-171627",
+          "title": "Chainsaw Man – The Movie: Reze Arc",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "19. 9. 2025",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/171627"
+        }
+      ]
+    },
+    {
+      "key": "al-207141",
+      "title": "Chainsmoker Cat",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207141-h5q5KJPd6vaX.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/207141",
+      "my_score": 3.0,
+      "entries": [
+        {
+          "id": "al-207141",
+          "title": "Chainsmoker Cat",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "3. 7. 2026",
+          "seen": true,
+          "is_new": false,
+          "my_score": 3,
+          "url": "https://anilist.co/anime/207141"
+        }
+      ]
+    },
+    {
+      "key": "al-171018",
+      "title": "DAN DA DAN",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171018-60q1B6GK2Ghb.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/171018",
+      "my_score": 4.5,
+      "entries": [
+        {
+          "id": "al-171018",
+          "title": "DAN DA DAN",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "4. 10. 2024",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/171018"
+        },
+        {
+          "id": "al-185660",
+          "title": "DAN DA DAN Season 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "4. 7. 2025",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/185660"
+        },
+        {
+          "id": "al-198966",
+          "title": "Dandadan 3rd Season",
+          "format": "seriál",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "2027",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/198966"
+        }
+      ]
+    },
+    {
+      "key": "al-101922",
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101922-WBsBl0ClmgYL.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/101922",
+      "my_score": 3.7,
+      "entries": [
+        {
+          "id": "al-101922",
+          "title": "Demon Slayer: Kimetsu no Yaiba",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "6. 4. 2019",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/101922"
+        },
+        {
+          "id": "al-112151",
+          "title": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "16. 10. 2020",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/112151"
+        },
+        {
+          "id": "al-129874",
+          "title": "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "10. 10. 2021",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/129874"
+        },
+        {
+          "id": "al-142329",
+          "title": "Demon Slayer: Kimetsu no Yaiba Entertainment District Arc",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "5. 12. 2021",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/142329"
+        },
+        {
+          "id": "al-145139",
+          "title": "Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "9. 4. 2023",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/145139"
+        },
+        {
+          "id": "al-166240",
+          "title": "Demon Slayer: Kimetsu no Yaiba Hashira Training Arc",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "12. 5. 2024",
+          "seen": true,
+          "is_new": false,
+          "my_score": 3,
+          "url": "https://anilist.co/anime/166240"
+        },
+        {
+          "id": "al-178788",
+          "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "18. 7. 2025",
+          "seen": true,
+          "is_new": false,
+          "my_score": 3,
+          "url": "https://anilist.co/anime/178788"
+        },
+        {
+          "id": "al-195200",
+          "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle Part 2",
+          "format": "film",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "datum zatím neznámé",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/195200"
+        },
+        {
+          "id": "al-195201",
+          "title": "Kimetsu no Yaiba: Mugenjou-hen Movie 3",
+          "format": "film",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "datum zatím neznámé",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/195201"
+        }
+      ]
+    },
+    {
+      "key": "al-98460",
+      "title": "Devilman Crybaby",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98460-bLtH2c3jd6sV.png",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/98460",
+      "my_score": 4.0,
+      "entries": [
+        {
+          "id": "al-98460",
+          "title": "Devilman Crybaby",
+          "format": "web seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "5. 1. 2018",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/98460"
+        }
+      ]
+    },
+    {
+      "key": "al-154587",
+      "title": "Frieren: Beyond Journey’s End",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-qQTzQnEJJ3oB.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/154587",
+      "my_score": 4.5,
+      "entries": [
+        {
+          "id": "al-154587",
+          "title": "Frieren: Beyond Journey’s End",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "29. 9. 2023",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/154587"
+        },
+        {
+          "id": "al-182255",
+          "title": "Frieren: Beyond Journey’s End Season 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "16. 1. 2026",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/182255"
+        },
+        {
+          "id": "al-209939",
+          "title": "Sousou no Frieren 3rd Season",
+          "format": "seriál",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "říjen 2027",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/209939"
+        }
+      ]
+    },
+    {
+      "key": "al-178025",
+      "title": "Gachiakuta",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178025-cWJKEsZynkil.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/178025",
+      "my_score": 3.0,
+      "entries": [
+        {
+          "id": "al-178025",
+          "title": "Gachiakuta",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "6. 7. 2025",
+          "seen": true,
+          "is_new": false,
+          "my_score": 3,
+          "url": "https://anilist.co/anime/178025"
+        },
+        {
+          "id": "al-204436",
+          "title": "Gachiakuta Season 2",
+          "format": "seriál",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "2027",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/204436"
+        }
+      ]
+    },
+    {
+      "key": "al-128893",
+      "title": "Hell’s Paradise",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx128893-Gc2t8b8M0mVu.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/128893",
+      "my_score": 4.0,
+      "entries": [
+        {
+          "id": "al-128893",
+          "title": "Hell’s Paradise",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "1. 4. 2023",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/128893"
+        },
+        {
+          "id": "al-166613",
+          "title": "Hell’s Paradise Season 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "11. 1. 2026",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/166613"
+        }
+      ]
+    },
+    {
+      "key": "al-113415",
+      "title": "JUJUTSU KAISEN",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113415-LHBAeoZDIsnF.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/113415",
+      "my_score": 3.0,
+      "entries": [
+        {
+          "id": "al-113415",
+          "title": "JUJUTSU KAISEN",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "3. 10. 2020",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/113415"
+        },
+        {
+          "id": "al-131573",
+          "title": "JUJUTSU KAISEN 0",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "24. 12. 2021",
+          "seen": true,
+          "is_new": false,
+          "my_score": 3,
+          "url": "https://anilist.co/anime/131573"
+        },
+        {
+          "id": "al-145064",
+          "title": "JUJUTSU KAISEN Season 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "6. 7. 2023",
+          "seen": true,
+          "is_new": false,
+          "my_score": 3,
+          "url": "https://anilist.co/anime/145064"
+        },
+        {
+          "id": "al-192809",
+          "title": "JUJUTSU KAISEN: Hidden Inventory / Premature Death – The Movie",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "30. 5. 2025",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/192809"
+        },
+        {
+          "id": "al-204066",
+          "title": "JUJUTSU KAISEN: Execution -Shibuya Incident x The Culling Game Begins-",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "7. 11. 2025",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/204066"
+        },
+        {
+          "id": "al-172463",
+          "title": "JUJUTSU KAISEN Season 3: The Culling Game Part 1",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "9. 1. 2026",
+          "seen": true,
+          "is_new": false,
+          "my_score": 2,
+          "url": "https://anilist.co/anime/172463"
+        },
+        {
+          "id": "al-209895",
+          "title": "Jujutsu Kaisen: Shimetsu Kaiyuu - Kouhen",
+          "format": "seriál",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "datum zatím neznámé",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/209895"
+        }
+      ]
+    },
+    {
+      "key": "al-97986",
+      "title": "Made in Abyss",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97986-TQ7dCgbS3y5s.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/97986",
+      "my_score": 4.3,
+      "entries": [
+        {
+          "id": "al-97986",
+          "title": "Made in Abyss",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "7. 7. 2017",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/97986"
+        },
+        {
+          "id": "al-101343",
+          "title": "Made in Abyss: Journey's Dawn",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "4. 1. 2019",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/101343"
+        },
+        {
+          "id": "al-101344",
+          "title": "Made in Abyss: Wandering Twilight",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "18. 1. 2019",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/101344"
+        },
+        {
+          "id": "al-100643",
+          "title": "Made in Abyss: Dawn of the Deep Soul",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "17. 1. 2020",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/100643"
+        },
+        {
+          "id": "al-114745",
+          "title": "Made in Abyss: The Golden City of the Scorching Sun",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "6. 7. 2022",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/114745"
+        },
+        {
+          "id": "al-160275",
+          "title": "Made in Abyss: Mezameru Shinpi",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "23. 10. 2026",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/160275"
+        },
+        {
+          "id": "al-218721",
+          "title": "Made in Abyss: Mezameru Shinpi Part 2",
+          "format": "film",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "datum zatím neznámé",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/218721"
+        }
+      ]
+    },
+    {
+      "key": "al-20",
+      "title": "Naruto",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20-dE6UHbFFg1A5.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/20",
+      "my_score": 4.0,
+      "entries": [
+        {
+          "id": "al-20",
+          "title": "Naruto",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "3. 10. 2002",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/20"
+        },
+        {
+          "id": "al-442",
+          "title": "Naruto the Movie: Ninja Clash in the Land of Snow",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "21. 8. 2004",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/442"
+        },
+        {
+          "id": "al-936",
+          "title": "Naruto the Movie: Legend of the Stone of Gelel",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "6. 8. 2005",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/936"
+        },
+        {
+          "id": "al-2144",
+          "title": "Naruto the Movie: Guardians of the Crescent Moon Kingdom",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "5. 8. 2006",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/2144"
+        },
+        {
+          "id": "al-1735",
+          "title": "Naruto: Shippuden",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "15. 2. 2007",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/1735"
+        },
+        {
+          "id": "al-2472",
+          "title": "Naruto Shippuden the Movie",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "4. 8. 2007",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/2472"
+        },
+        {
+          "id": "al-4437",
+          "title": "Naruto Shippuden the Movie: Bonds",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "2. 8. 2008",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/4437"
+        },
+        {
+          "id": "al-6325",
+          "title": "Naruto Shippuden the Movie: The Will of Fire",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "1. 8. 2009",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/6325"
+        },
+        {
+          "id": "al-8246",
+          "title": "Naruto Shippuden the Movie: The Lost Tower",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "31. 7. 2010",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/8246"
+        },
+        {
+          "id": "al-10589",
+          "title": "Naruto Shippuden the Movie: Blood Prison",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "30. 7. 2011",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/10589"
+        },
+        {
+          "id": "al-10686",
+          "title": "NARUTO: Honoo no Chuunin Shiken! Naruto vs Konohamaru!!",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "30. 7. 2011",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/10686"
+        },
+        {
+          "id": "al-13667",
+          "title": "Road to Ninja: Naruto the Movie",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "28. 7. 2012",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/13667"
+        },
+        {
+          "id": "al-16870",
+          "title": "The Last: Naruto the Movie",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "6. 12. 2014",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/16870"
+        },
+        {
+          "id": "al-21220",
+          "title": "Boruto: Naruto the Movie",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "7. 8. 2015",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/21220"
+        },
+        {
+          "id": "al-97938",
+          "title": "Boruto: Naruto Next Generations",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "5. 4. 2017",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/97938"
+        },
+        {
+          "id": "al-165523",
+          "title": "BORUTO: NARUTO NEXT GENERATIONS Part 2",
+          "format": "seriál",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "datum zatím neznámé",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/165523"
+        }
+      ]
+    },
+    {
+      "key": "al-30",
+      "title": "Neon Genesis Evangelion",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx30-AI1zr74Dh4ye.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/30",
+      "my_score": 4.5,
+      "entries": [
+        {
+          "id": "al-30",
+          "title": "Neon Genesis Evangelion",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "3. 10. 1995",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/30"
+        },
+        {
+          "id": "al-32",
+          "title": "Neon Genesis Evangelion: The End of Evangelion",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "19. 7. 1997",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/32"
+        },
+        {
+          "id": "al-2759",
+          "title": "Evangelion: 1.0 You Are (Not) Alone",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "1. 9. 2007",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/2759"
+        },
+        {
+          "id": "al-3784",
+          "title": "Evangelion: 2.0 You Can (Not) Advance",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "27. 6. 2009",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/3784"
+        },
+        {
+          "id": "al-3785",
+          "title": "Evangelion: 3.0 You Can (Not) Redo",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "17. 11. 2012",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/3785"
+        },
+        {
+          "id": "al-3786",
+          "title": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "8. 3. 2021",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/3786"
+        }
+      ]
+    },
+    {
+      "key": "al-19815",
+      "title": "No Game, No Life",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b19815-sEOQ9yQaPKlk.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/19815",
+      "my_score": 4.0,
+      "entries": [
+        {
+          "id": "al-19815",
+          "title": "No Game, No Life",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "9. 4. 2014",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/19815"
+        },
+        {
+          "id": "al-21875",
+          "title": "No Game, No Life Zero",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "15. 7. 2017",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/21875"
+        }
+      ]
+    },
+    {
+      "key": "al-21087",
+      "title": "One-Punch Man",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21087-B5DHjqZ3kW4b.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/21087",
+      "my_score": 3.5,
+      "entries": [
+        {
+          "id": "al-21087",
+          "title": "One-Punch Man",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "5. 10. 2015",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/21087"
+        },
+        {
+          "id": "al-97668",
+          "title": "One-Punch Man Season 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "10. 4. 2019",
+          "seen": true,
+          "is_new": false,
+          "my_score": 3,
+          "url": "https://anilist.co/anime/97668"
+        },
+        {
+          "id": "al-153800",
+          "title": "One-Punch Man Season 3",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "12. 10. 2025",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/153800"
+        },
+        {
+          "id": "al-204747",
+          "title": "One Punch Man Season 3 Part 2",
+          "format": "seriál",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "9. 1. 2027",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/204747"
+        }
+      ]
+    },
+    {
+      "key": "al-170206",
+      "title": "Scott Pilgrim Takes Off",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170206-ZP4qAzx2I2oR.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/170206",
+      "my_score": 3.0,
+      "entries": [
+        {
+          "id": "al-170206",
+          "title": "Scott Pilgrim Takes Off",
+          "format": "web seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "17. 11. 2023",
+          "seen": true,
+          "is_new": false,
+          "my_score": 3,
+          "url": "https://anilist.co/anime/170206"
+        }
+      ]
+    },
+    {
+      "key": "al-101348",
+      "title": "Vinland Saga",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101348-2fhDFPCuMNiz.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/101348",
+      "my_score": 4.0,
+      "entries": [
+        {
+          "id": "al-101348",
+          "title": "Vinland Saga",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "8. 7. 2019",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/101348"
+        },
+        {
+          "id": "al-136430",
+          "title": "Vinland Saga Season 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "10. 1. 2023",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/136430"
+        }
+      ]
+    },
+    {
+      "key": "al-147105",
+      "title": "Witch Hat Atelier Season 2",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213702-vCWQFcAfDF8c.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/213702",
+      "my_score": 4.0,
+      "entries": [
+        {
+          "id": "al-147105",
+          "title": "Witch Hat Atelier",
+          "format": "web seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "6. 4. 2026",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/147105"
+        },
+        {
+          "id": "al-213702",
+          "title": "Witch Hat Atelier Season 2",
+          "format": "seriál",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "datum zatím neznámé",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/213702"
+        }
+      ]
+    }
+  ]
+}

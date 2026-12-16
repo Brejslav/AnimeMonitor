@@ -28,7 +28,11 @@ ANILIST_URL = "https://graphql.anilist.co"
 TMDB_URL = "https://api.themoviedb.org/3"
 
 # Relations that mean "the same story continues or branches off".
-FOLLOW_RELATIONS = {"SEQUEL", "PREQUEL", "PARENT", "SIDE_STORY", "SPIN_OFF", "ALTERNATIVE"}
+FOLLOW_RELATIONS = {"SEQUEL", "PREQUEL", "PARENT", "SIDE_STORY", "SPIN_OFF"}
+# Only these are walked further; a spin-off is shown but not crawled (stops crossovers leaking in).
+CHAIN_RELATIONS = {"SEQUEL", "PREQUEL", "PARENT"}
+NEW_WINDOW_DAYS = 365  # released within this window still counts as news
+MIN_DURATION = 10  # minutes per episode; shorter "mini" shorts are skipped
 # Formats the user wants to hear about (no OVA, specials, music videos).
 WANTED_FORMATS = {"TV", "TV_SHORT", "MOVIE", "ONA"}
 SEEN_STATUSES = {"COMPLETED", "CURRENT", "PAUSED", "DROPPED", "REPEATING"}
@@ -88,7 +92,7 @@ def anilist(query, variables):
 
 
 MEDIA_FIELDS = """
-  id type format status episodes siteUrl
+  id type format status episodes duration siteUrl
   title { romaji english }
   coverImage { large }
   startDate { year month day }
@@ -144,6 +148,7 @@ def fetch_media(ids):
 def crawl_franchises(seen_ids):
     """Walk relations from every seen title. Returns all media found."""
     media = {}
+    expand = set(seen_ids)  # titles whose relations we follow
     todo = set(seen_ids)
     while todo:
         log(f"AniList: fetching {len(todo)} titles")
@@ -151,10 +156,15 @@ def crawl_franchises(seen_ids):
         media.update(fetched)
         todo = set()
         for m in fetched.values():
+            if m["id"] not in expand:
+                continue
             for edge in m["relations"]["edges"]:
                 node = edge["node"]
-                if (edge["relationType"] in FOLLOW_RELATIONS and node["type"] == "ANIME"
-                        and node["id"] not in media):
+                if edge["relationType"] not in FOLLOW_RELATIONS or node["type"] != "ANIME":
+                    continue
+                if edge["relationType"] in CHAIN_RELATIONS:
+                    expand.add(node["id"])
+                if node["id"] not in media:
                     todo.add(node["id"])
         todo -= set(media)
     return media
@@ -204,6 +214,23 @@ def date_text(d, season=None, season_year=None):
     return "datum zatím neznámé"
 
 
+def is_recent(status, d):
+    """Upcoming, airing, or released within NEW_WINDOW_DAYS."""
+    if status in ("NOT_YET_RELEASED", "RELEASING"):
+        return True
+    if status != "FINISHED" or not d or not d.get("year"):
+        return False
+    start = datetime(d["year"], d.get("month") or 1, d.get("day") or 1, tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - start).days <= NEW_WINDOW_DAYS
+
+
+def iso_to_fuzzy(s):
+    if not s:
+        return None
+    y, m, d = s.split("-")
+    return {"year": int(y), "month": int(m), "day": int(d)}
+
+
 def title_of(m):
     t = m["title"]
     return t.get("english") or t.get("romaji")
@@ -218,13 +245,16 @@ def build_anilist_franchises(user_list, media):
         if not seen:
             continue
         items.sort(key=date_key)
-        main = next((m for m in items if m["format"] == "TV"), items[0])
+        main = next((m for m in seen if m["format"] == "TV"),
+                    next((m for m in items if m["format"] == "TV"), items[0]))
         scores = [user_list[m["id"]]["score"] for m in seen if user_list[m["id"]]["score"]]
         entries = []
         for m in items:
-            if m["format"] not in WANTED_FORMATS:
-                continue
             ul = user_list.get(m["id"], {})
+            seen_it = ul.get("status") in SEEN_STATUSES
+            if not seen_it and (m["format"] not in WANTED_FORMATS
+                                or (m.get("duration") or 99) < MIN_DURATION):
+                continue
             entries.append({
                 "id": f"al-{m['id']}",
                 "title": title_of(m),
@@ -232,7 +262,8 @@ def build_anilist_franchises(user_list, media):
                 "status": m["status"],
                 "status_cz": STATUS_CZ.get(m["status"], m["status"]),
                 "date": date_text(m["startDate"], m.get("season"), m.get("seasonYear")),
-                "seen": ul.get("status") in SEEN_STATUSES,
+                "seen": seen_it,
+                "is_new": not seen_it and is_recent(m["status"], m["startDate"]),
                 "my_score": ul.get("score") or None,
                 "url": m["siteUrl"],
             })
@@ -294,13 +325,15 @@ def build_tmdb_franchise(item, token):
                 "status_cz": "vyšlo" if released else "ohlášeno",
                 "date": tmdb_date(air),
                 "seen": s["season_number"] in seen,
+                "is_new": s["season_number"] not in seen and (not released or is_recent("FINISHED", iso_to_fuzzy(air))),
                 "my_score": item.get("rating") if s["season_number"] in seen else None,
                 "url": f"{url}/season/{s['season_number']}",
             })
         if show.get("status") in ("Planned", "In Production") and not entries:
             entries.append({"id": f"tmdb-tv-{item['tmdb_id']}-next", "title": f"{title}: další řada",
                             "format": "seriál", "status": "NOT_YET_RELEASED", "status_cz": "ohlášeno",
-                            "date": "datum zatím neznámé", "seen": False, "my_score": None, "url": url})
+                            "date": "datum zatím neznámé", "seen": False, "is_new": True,
+                            "my_score": None, "url": url})
     else:
         movie = tmdb(f"/movie/{item['tmdb_id']}", token, language="cs-CZ")
         title = movie.get("title")
@@ -322,6 +355,7 @@ def build_tmdb_franchise(item, token):
                 "status_cz": "vyšlo" if released else "ohlášeno",
                 "date": tmdb_date(rd),
                 "seen": is_seen,
+                "is_new": not is_seen and (not released or is_recent("FINISHED", iso_to_fuzzy(rd))),
                 "my_score": item.get("rating") if is_seen else None,
                 "url": f"https://www.themoviedb.org/movie/{f['id']}",
             })
@@ -347,7 +381,7 @@ def news_of(franchises, settings):
         if not p.get("watch", True):
             continue
         for e in f["entries"]:
-            if e["seen"] or e["status"] == "CANCELLED":
+            if not e.get("is_new"):
                 continue
             news[e["id"]] = {
                 "state": f"{e['status']}|{e['date']}",
