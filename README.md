@@ -17,6 +17,8 @@ Jednou týdně (pátek 12:00) bot projde můj seznam na AniListu, najde navazuj�
 | `ai/INSTRUKCE.md` | Postup pro AI kontrolu (naplánovaná úloha v Claude, pátek 11:00) |
 | `bot/ai_todo.py` | Pomocník pro AI kontrolu: co posoudit, kontrola souboru `docs/ai.json` |
 | `state/changes.json` | Kdy se který díl naposledy změnil (pro svítící tečky v appce) |
+| `bot/daily.py` + `.github/workflows/daily.yml` | Každý den v 9:00: „Dnes vychází…“ na WhatsApp, když něco sledovaného vychází přesně dnes |
+| `state/released.json` | Co už denní upozornění hlásilo |
 | `state/notified.json` | Co už bot hlásil, aby nepsal dvakrát totéž |
 | `.github/workflows/monitor.yml` | Spouštění každý pátek ve 12:00 (a ručně tlačítkem) |
 
