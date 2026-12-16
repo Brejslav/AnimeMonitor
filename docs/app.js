@@ -452,6 +452,26 @@ async function uploadShot(file) {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
 }
 
+// Screenshots waiting in inbox/ until the Friday run.
+async function loadPending() {
+  const headers = { Accept: "application/vnd.github+json" };
+  if (token()) headers.Authorization = `Bearer ${token()}`;
+  let files = [];
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/inbox?ref=main&t=${Date.now()}`, { headers, cache: "no-store" });
+    if (r.ok) files = (await r.json()).filter((f) => /\.(png|jpe?g|webp)$/i.test(f.name));
+  } catch (e) { /* offline: just don't show it */ }
+  const unclear = Object.fromEntries((ai.inbox || []).filter((i) => i.unclear).map((i) => [i.file, i.note]));
+  $("#pending").hidden = !files.length;
+  $("#pending").innerHTML = files.length ? `<h2>Čeká na zpracování (${files.length})</h2>
+    <p class="muted">Screenshoty z ČSFD přečte AI v pátek dopoledne a ve 12:00 se zapíšou.</p>
+    <ul class="entries">${files.map((f) => `<li>
+      <a href="${esc(f.html_url)}" target="_blank" rel="noopener"><img class="thumb" src="${esc(f.download_url)}" alt=""></a>
+      <span class="muted">nahráno ${esc(f.name.slice(0, 10).split("-").reverse().map(Number).join(". "))}</span>
+      ${unclear[f.path] ? `<span class="why">AI to minule nepřečetla: ${esc(unclear[f.path])}</span>` : ""}
+    </li>`).join("")}</ul>` : "";
+}
+
 $("#add-file").addEventListener("change", async (ev) => {
   const files = [...ev.target.files];
   if (!files.length) return;
@@ -462,7 +482,8 @@ $("#add-file").addEventListener("change", async (ev) => {
     try { await uploadShot(f); ok++; } catch (e) { addStatus(`Nahrání ${f.name} selhalo: ${e.message}`); return; }
   }
   ev.target.value = "";
-  addStatus(`Nahráno ${ok}. V pátek to AI přečte a zapíše, výsledek uvidíš v přehledu.`);
+  addStatus(`Nahráno ${ok}. V pátek to AI přečte a zapíše, do té doby to uvidíš nahoře v „Čeká na zpracování“.`);
+  setTimeout(loadPending, 1500);
 });
 
 (async function init() {
@@ -478,6 +499,7 @@ $("#add-file").addEventListener("change", async (ev) => {
   if (data.updated) $("#updated").textContent = `Naposledy zkontrolováno ${new Date(data.updated).toLocaleString("cs-CZ")}` +
     (ai.updated ? ` · AI kontrola ${new Date(ai.updated).toLocaleDateString("cs-CZ")}` : "");
   render();
+  loadPending();
   // New entries shown straight in the cards count as seen once the page has been opened.
   ack(data.franchises.flatMap((f) => news(f)));
 })();
