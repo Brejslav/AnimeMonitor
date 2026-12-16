@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SETTINGS_FILE = ROOT / "docs" / "settings.json"
 DATA_FILE = ROOT / "docs" / "data.json"
 STATE_FILE = ROOT / "state" / "notified.json"
+CHANGES_FILE = ROOT / "state" / "changes.json"  # entry id → fingerprint + since when
 AI_FILE = ROOT / "docs" / "ai.json"  # weekly AI review (written by the Claude task)
 AI_HIDE = {"sestrih", "nekanon"}  # AI verdicts hidden unless the user shows them again
 
@@ -526,6 +527,29 @@ def collect(settings, token):
     return franchises
 
 
+def stamp_changes(franchises, ai, now):
+    """Set entry["changed"] to the time its status, date, folder or AI verdict last changed.
+
+    The app lights up entries (and the folders holding them) changed since the user last looked.
+    On the very first run nothing is marked, so the app does not light up everything at once.
+    """
+    old = load_json(CHANGES_FILE, None)
+    reviews = ai.get("reviews", {})
+    new = {}
+    for f in franchises:
+        for e in f["entries"]:
+            fp = "|".join(str(x) for x in (e["status"], e["date"], e["is_new"], e["seen"],
+                                            reviews.get(e["id"], {}).get("verdict", "")))
+            prev = (old or {}).get(e["id"])
+            if prev and prev["fp"] == fp:
+                since = prev["since"]
+            else:
+                since = now if old is not None else None
+            new[e["id"]] = {"fp": fp, "since": since}
+            e["changed"] = since
+    save_json(CHANGES_FILE, new)
+
+
 def main():
     settings = load_json(SETTINGS_FILE, {})
     token = os.environ.get("TMDB_TOKEN")
@@ -536,9 +560,10 @@ def main():
         save_json(SETTINGS_FILE, settings)  # keeps resolved tmdb_id values
 
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    ai = load_json(AI_FILE, {})
+    stamp_changes(franchises, ai, now)
     save_json(DATA_FILE, {"updated": now, "franchises": franchises})
 
-    ai = load_json(AI_FILE, {})
     old_state = load_json(STATE_FILE, {})
     news = news_of(franchises, settings, ai)
     changed = changes(news, old_state)

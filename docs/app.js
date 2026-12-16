@@ -5,7 +5,19 @@ const SETTINGS_PATH = "docs/settings.json";
 let data = { franchises: [] };
 let ai = { reviews: {}, suggestions: [] };
 const AI_HIDE = ["sestrih", "nekanon"];
-const VERDICT_CZ = { ok: "hlavní děj", spinoff: "spin-off", sestrih: "sestřih", nekanon: "nekánon" };
+const VERDICT_CZ = { ok: "hlavní děj", spinoff: "spin-off", sestrih: "sestřih", nekanon: "nekánon", kompilace: "sestřih" };
+
+// "What changed since I last looked": the bot stamps entry.changed, this device remembers what was seen.
+const ACK_KEY = "acked_changes";
+const ackAtLoad = JSON.parse(localStorage.getItem(ACK_KEY) || "{}");
+const openedNow = new Set();  // folders opened in this visit: their dot goes out, rows stay lit
+const isChanged = (e) => !e.seen && !!e.changed && e.changed > (ackAtLoad[e.id] || "");
+const dotted = (list) => list.some((e) => isChanged(e) && !openedNow.has(e.id));
+function ack(list) {
+  const a = JSON.parse(localStorage.getItem(ACK_KEY) || "{}");
+  for (const e of list) if (e.changed) a[e.id] = e.changed;
+  localStorage.setItem(ACK_KEY, JSON.stringify(a));
+}
 let settings = { franchises: {} };
 let settingsSha = null;
 let filter = "news";
@@ -114,14 +126,25 @@ function visible(f) {
   }
 }
 
+function reason(e) {
+  if (e.seen) return "";
+  if (has("hidden_entries", e.id)) return "Skryl jsi ručně.";
+  const r = review(e);
+  if (!r || r.verdict === "ok") return "";
+  return r.note || "";
+}
+
 function entryRow(e) {
-  return `<li class="${e.seen ? "seen" : ""}">
+  const why = reason(e);
+  return `<li class="${e.seen ? "seen" : ""} ${isChanged(e) ? "changed" : ""}" data-id="${esc(e.id)}">
+    ${isChanged(e) ? `<span class="dot" title="Změna od tvé poslední návštěvy"></span>` : ""}
     ${e.seen ? "✓" : `<span class="badge ${esc(e.status)}">${esc(e.status_cz)}</span>`}
     <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>
     <span class="muted">${esc(e.format)}</span>
     ${e.seen ? stars(e.my_score) : `<span class="date">${esc(e.date)}</span>`}
     ${!e.seen && review(e) && review(e).verdict !== "ok" ? `<span class="ai ${esc(review(e).verdict)}" title="${esc(review(e).note)}">AI: ${esc(VERDICT_CZ[review(e).verdict] || review(e).verdict)}</span>` : ""}
     ${e.seen ? "" : `<button class="ghost small" data-hide="${esc(e.id)}" title="${isHidden(e) ? "Vrátit zpět" : "Skrýt (sestřih, nekánon…)"}">${isHidden(e) ? "vrátit" : "skrýt"}</button>`}
+    ${why ? `<span class="why">${esc(why)}</span>` : ""}
   </li>`;
 }
 
@@ -154,6 +177,13 @@ function addTip(t) {
   toggleList("added_suggestions", t.id, true);
 }
 
+function folder(name, list) {
+  if (!list.length) return "";
+  return `<details data-ids="${esc(list.map((e) => e.id).join(" "))}">
+    <summary>${dotted(list) ? `<span class="dot" title="Něco se tu změnilo"></span>` : ""}${name} (${list.length})</summary>
+    <ul class="entries">${list.map(entryRow).join("")}</ul></details>`;
+}
+
 function card(f) {
   const p = pref(f.key);
   const fresh = news(f);
@@ -165,7 +195,7 @@ function card(f) {
     ${f.cover ? `<img src="${esc(f.cover)}" alt="" loading="lazy">` : `<img alt="">`}
     <div>
       <div class="head">
-        <h2><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a> ${stars(f.my_score)}</h2>
+        <h2>${dotted([...older(f), ...hiddenOf(f)]) ? `<span class="dot" title="Něco se tu změnilo"></span>` : ""}<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a> ${stars(f.my_score)}</h2>
         <div class="toggles">
           <label><input type="checkbox" data-key="${esc(f.key)}" data-pref="watch" ${p.watch ? "checked" : ""}> Sledovat</label>
           <label><input type="checkbox" data-key="${esc(f.key)}" data-pref="priority" ${p.priority ? "checked" : ""}> Priorita</label>
@@ -173,8 +203,8 @@ function card(f) {
       </div>
       ${fresh.length ? `<ul class="entries">${fresh.map(entryRow).join("")}</ul>` : `<p class="muted">Žádné nové díly zatím nevíme.</p>`}
       ${tips.length ? `<ul class="entries">${tips.map(tipRow).join("")}</ul>` : ""}
-      ${old.length ? `<details><summary>Starší, co jsem neviděl (${old.length})</summary><ul class="entries">${old.map(entryRow).join("")}</ul></details>` : ""}
-      ${hid.length ? `<details><summary>Skryté (${hid.length})</summary><ul class="entries">${hid.map(entryRow).join("")}</ul></details>` : ""}
+      ${folder("Starší, co jsem neviděl", old)}
+      ${folder("Skryté", hid)}
       ${seen.length ? `<details><summary>Viděl jsem (${seen.length})</summary><ul class="entries">${seen.map(entryRow).join("")}</ul></details>` : ""}
     </div>
   </article>`;
@@ -188,7 +218,20 @@ function render() {
   $("#tips").hidden = !loose.length;
   $("#list").innerHTML = list.length ? list.map(card).join("")
     : `<p class="empty muted">${data.franchises.length ? "Nic tu není." : "Zatím žádná data. Bot je stáhne při prvním běhu."}</p>`;
-  document.querySelectorAll(".filters button").forEach((b) => b.classList.toggle("active", b.dataset.filter === filter));
+  // Opening a folder counts as having seen its changes.
+$("#list").addEventListener("toggle", (ev) => {
+  const d = ev.target;
+  if (d.tagName !== "DETAILS" || !d.open || !d.dataset.ids) return;
+  const ids = new Set(d.dataset.ids.split(" "));
+  const list = data.franchises.flatMap((f) => f.entries).filter((e) => ids.has(e.id));
+  list.forEach((e) => openedNow.add(e.id));
+  ack(list);
+  d.querySelector("summary .dot")?.remove();
+  const card = d.closest(".card");
+  if (card && !card.querySelector("details summary .dot")) card.querySelector("h2 .dot")?.remove();
+}, true);
+
+document.querySelectorAll(".filters button").forEach((b) => b.classList.toggle("active", b.dataset.filter === filter));
 }
 
 $("#list").addEventListener("click", (ev) => {
@@ -222,6 +265,19 @@ $("#list").addEventListener("change", (ev) => {
   scheduleSave();
   render();
 });
+// Opening a folder counts as having seen its changes.
+$("#list").addEventListener("toggle", (ev) => {
+  const d = ev.target;
+  if (d.tagName !== "DETAILS" || !d.open || !d.dataset.ids) return;
+  const ids = new Set(d.dataset.ids.split(" "));
+  const list = data.franchises.flatMap((f) => f.entries).filter((e) => ids.has(e.id));
+  list.forEach((e) => openedNow.add(e.id));
+  ack(list);
+  d.querySelector("summary .dot")?.remove();
+  const card = d.closest(".card");
+  if (card && !card.querySelector("details summary .dot")) card.querySelector("h2 .dot")?.remove();
+}, true);
+
 document.querySelectorAll(".filters button").forEach((b) => b.addEventListener("click", () => { filter = b.dataset.filter; render(); }));
 $("#search").addEventListener("input", (ev) => { query = ev.target.value.trim().toLowerCase(); render(); });
 $("#settings-btn").addEventListener("click", () => { $("#token").value = token(); $("#settings").showModal(); });
@@ -246,4 +302,6 @@ $("#settings").addEventListener("close", async () => {
   if (data.updated) $("#updated").textContent = `Naposledy zkontrolováno ${new Date(data.updated).toLocaleString("cs-CZ")}` +
     (ai.updated ? ` · AI kontrola ${new Date(ai.updated).toLocaleDateString("cs-CZ")}` : "");
   render();
+  // New entries shown straight in the cards count as seen once the page has been opened.
+  ack(data.franchises.flatMap((f) => news(f)));
 })();

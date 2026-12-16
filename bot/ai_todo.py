@@ -17,7 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import monitor as m  # noqa: E402
 
-VERDICTS = {"ok", "spinoff", "sestrih", "nekanon"}
+VERDICTS = {"ok", "spinoff", "sestrih", "kompilace", "nekanon"}
 
 
 def todo():

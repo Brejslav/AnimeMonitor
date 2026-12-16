@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "AnimeMonitor bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data.json state/notified.json docs/settings.json docs/ai.json
+          git add docs/data.json state/notified.json state/changes.json docs/settings.json docs/ai.json
           git diff --cached --quiet || git commit -m "Týdenní aktualizace dat"
           git pull --rebase
           git push

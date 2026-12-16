@@ -17,14 +17,16 @@ Piš česky, krátce a věcně. Nic jiného v repozitáři neměň.
    Když si nejsi jistý, ověř to webovým vyhledáváním (AniList, MyAnimeList, Wikipedie, oficiální web).
    - `ok`: hlavní příběh, nová řada nebo film navazující na děj.
    - `spinoff`: samostatný vedlejší příběh, prequel nebo spin-off se stejným světem. Zůstává vidět.
+   - `kompilace`: sestřih něčeho, co Milda neviděl. Zůstává vidět, appka ukáže `note`.
    - `sestrih`: sestřih, rekapitulace, kompilační film, „Memorial / Recap / Digest“ verze. Skryje se.
    - `nekanon`: nekánonický film nebo parodie, chibi/školní spin-off typu „Junior High“. Skryje se.
-   - `note`: jedna krátká věta proč, např. „Sestřih 1. řady do filmu.“ nebo „Původní příběh mimo manga kánon.“.
+   - `note`: jedna krátká věta proč (appka ji ukazuje přímo u dílu, kromě verdiktu `ok`), např. „Sestřih 1. řady do filmu.“ nebo „Původní příběh mimo manga kánon.“.
    Filmy, které jsou jen sestřihem, ale mají nové scény, dej `sestrih` a nové scény zmiň v `note`.
 
    **Mildova pravidla (mají přednost):**
    - Sestřih skryj (`sestrih`) jen tehdy, když Milda viděl to, z čeho je sestříhaný (je v `seen` franšízy).
-     Pokud viděl jen ten sestřih nebo zdroj neviděl, dej `ok` a do `note` napiš, že jde o sestřih.
+     Pokud zdroj neviděl, dej `kompilace`: díl zůstane vidět a appka u něj ukáže `note`, např.
+     „Filmový sestřih 1. řady (díly 1–13); stačí vidět jedno z toho.“
    - Co Milda viděl nebo hodnotil, se nikdy neskrývá (to bot ani neposílá k posouzení).
    - Reboot, remake nebo nová verze příběhu (např. Rebuild of Evangelion) je něco nového: `spinoff`, zůstává vidět.
    - Samostatné kánonické filmy jsou `ok`. Skrývá se jen nekánon typu filmových vedlejších příběhů,
