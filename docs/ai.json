@@ -1,0 +1,270 @@
+{
+  "updated": "2026-12-16T11:30Z",
+  "reviews": {
+    "al-21281": {
+      "title": "Attack on Titan: Junior High",
+      "verdict": "nekanon",
+      "note": "Parodie ve stylu školní komedie, mimo hlavní děj."
+    },
+    "al-10218": {
+      "title": "Berserk: The Golden Age Arc I - The Egg of the King",
+      "verdict": "sestrih",
+      "note": "Stejný děj jako Memorial Edition, kterou jsi viděl (ta je TV verzí těchto filmů)."
+    },
+    "al-12113": {
+      "title": "Berserk: The Golden Age Arc II - The Battle for Doldrey",
+      "verdict": "sestrih",
+      "note": "Stejný děj jako Memorial Edition, kterou jsi viděl."
+    },
+    "al-12115": {
+      "title": "Berserk: The Golden Age Arc III - The Advent",
+      "verdict": "sestrih",
+      "note": "Stejný děj jako Memorial Edition, kterou jsi viděl."
+    },
+    "al-21560": {
+      "title": "Berserk (2016)",
+      "verdict": "ok",
+      "note": "Pokračování po Zlatém věku (CGI animace)."
+    },
+    "al-97643": {
+      "title": "Berserk 2",
+      "verdict": "ok",
+      "note": "Pokračování seriálu Berserk (2016)."
+    },
+    "al-165253": {
+      "title": "BOCCHI THE ROCK! Recap Part 1",
+      "verdict": "sestrih",
+      "note": "Kinosestřih první poloviny 1. řady."
+    },
+    "al-171099": {
+      "title": "BOCCHI THE ROCK! Recap Part 2",
+      "verdict": "sestrih",
+      "note": "Kinosestřih druhé poloviny 1. řady."
+    },
+    "al-219282": {
+      "title": "Bocchi the Rock!: Hoshi no Ashiato",
+      "verdict": "spinoff",
+      "note": "Nový film o dvou sestrách z doby před Kessoku Band."
+    },
+    "al-186712": {
+      "title": "Bocchi the Rock! 2nd Season",
+      "verdict": "ok",
+      "note": "Druhá řada."
+    },
+    "al-198966": {
+      "title": "Dandadan 3rd Season",
+      "verdict": "ok",
+      "note": "Třetí řada."
+    },
+    "al-112151": {
+      "title": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
+      "verdict": "sestrih",
+      "note": "Stejný děj jako TV Mugen Train Arc, který jsi viděl (TV verze je přestříhaný film)."
+    },
+    "al-195200": {
+      "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle Part 2",
+      "verdict": "ok",
+      "note": "Druhý film trilogie Infinity Castle, pokračování děje."
+    },
+    "al-195201": {
+      "title": "Kimetsu no Yaiba: Mugenjou-hen Movie 3",
+      "verdict": "ok",
+      "note": "Třetí film trilogie Infinity Castle, závěr příběhu."
+    },
+    "al-209939": {
+      "title": "Sousou no Frieren 3rd Season",
+      "verdict": "ok",
+      "note": "Třetí řada."
+    },
+    "al-204436": {
+      "title": "Gachiakuta Season 2",
+      "verdict": "ok",
+      "note": "Druhá řada."
+    },
+    "al-192809": {
+      "title": "JUJUTSU KAISEN: Hidden Inventory / Premature Death – The Movie",
+      "verdict": "sestrih",
+      "note": "Sestřih oblouku Hidden Inventory z 2. řady s pár novými záběry."
+    },
+    "al-204066": {
+      "title": "JUJUTSU KAISEN: Execution -Shibuya Incident x The Culling Game Begins-",
+      "verdict": "sestrih",
+      "note": "Sestřih Shibuya Incident; navíc premiéra prvních 2 dílů Culling Game, které jsi už viděl v TV."
+    },
+    "al-209895": {
+      "title": "Jujutsu Kaisen: Shimetsu Kaiyuu - Kouhen",
+      "verdict": "ok",
+      "note": "Druhá část oblouku Culling Game (3. řada)."
+    },
+    "al-101343": {
+      "title": "Made in Abyss: Journey's Dawn",
+      "verdict": "sestrih",
+      "note": "Kinosestřih 1. řady (první polovina)."
+    },
+    "al-101344": {
+      "title": "Made in Abyss: Wandering Twilight",
+      "verdict": "sestrih",
+      "note": "Kinosestřih 1. řady (druhá polovina)."
+    },
+    "al-160275": {
+      "title": "Made in Abyss: Mezameru Shinpi",
+      "verdict": "ok",
+      "note": "Nový film, navazuje na Golden City of the Scorching Sun."
+    },
+    "al-218721": {
+      "title": "Made in Abyss: Mezameru Shinpi Part 2",
+      "verdict": "ok",
+      "note": "Druhá část filmu Mezameru Shinpi."
+    },
+    "al-442": {
+      "title": "Naruto the Movie: Ninja Clash in the Land of Snow",
+      "verdict": "nekanon",
+      "note": "Původní filmový příběh mimo manga kánon."
+    },
+    "al-936": {
+      "title": "Naruto the Movie: Legend of the Stone of Gelel",
+      "verdict": "nekanon",
+      "note": "Původní filmový příběh mimo manga kánon."
+    },
+    "al-2144": {
+      "title": "Naruto the Movie: Guardians of the Crescent Moon Kingdom",
+      "verdict": "nekanon",
+      "note": "Původní filmový příběh mimo manga kánon."
+    },
+    "al-2472": {
+      "title": "Naruto Shippuden the Movie",
+      "verdict": "nekanon",
+      "note": "Původní filmový příběh mimo manga kánon."
+    },
+    "al-4437": {
+      "title": "Naruto Shippuden the Movie: Bonds",
+      "verdict": "nekanon",
+      "note": "Původní filmový příběh mimo manga kánon."
+    },
+    "al-6325": {
+      "title": "Naruto Shippuden the Movie: The Will of Fire",
+      "verdict": "nekanon",
+      "note": "Původní filmový příběh mimo manga kánon."
+    },
+    "al-8246": {
+      "title": "Naruto Shippuden the Movie: The Lost Tower",
+      "verdict": "nekanon",
+      "note": "Původní filmový příběh mimo manga kánon."
+    },
+    "al-10589": {
+      "title": "Naruto Shippuden the Movie: Blood Prison",
+      "verdict": "nekanon",
+      "note": "Původní filmový příběh mimo manga kánon."
+    },
+    "al-10686": {
+      "title": "NARUTO: Honoo no Chuunin Shiken! Naruto vs Konohamaru!!",
+      "verdict": "nekanon",
+      "note": "Krátký bonusový film k Blood Prison, mimo kánon."
+    },
+    "al-13667": {
+      "title": "Road to Ninja: Naruto the Movie",
+      "verdict": "nekanon",
+      "note": "Alternativní svět podle Kišimotova námětu, mimo kánon."
+    },
+    "al-16870": {
+      "title": "The Last: Naruto the Movie",
+      "verdict": "ok",
+      "note": "Kánonický film mezi koncem Shippudenu a epilogem."
+    },
+    "al-21220": {
+      "title": "Boruto: Naruto the Movie",
+      "verdict": "spinoff",
+      "note": "Kánonický film o Borutovi, nová generace."
+    },
+    "al-97938": {
+      "title": "Boruto: Naruto Next Generations",
+      "verdict": "spinoff",
+      "note": "Pokračování o další generaci (Boruto); hodně filleru."
+    },
+    "al-165523": {
+      "title": "BORUTO: NARUTO NEXT GENERATIONS Part 2",
+      "verdict": "spinoff",
+      "note": "Boruto: Two Blue Vortex, pokračování Boruta."
+    },
+    "al-2759": {
+      "title": "Evangelion: 1.0 You Are (Not) Alone",
+      "verdict": "spinoff",
+      "note": "Rebuild: přepracování příběhu, 1.0 je z velké části remake seriálu."
+    },
+    "al-3784": {
+      "title": "Evangelion: 2.0 You Can (Not) Advance",
+      "verdict": "spinoff",
+      "note": "Rebuild: děj se od seriálu výrazně odklání."
+    },
+    "al-3785": {
+      "title": "Evangelion: 3.0 You Can (Not) Redo",
+      "verdict": "spinoff",
+      "note": "Rebuild: zcela nový děj."
+    },
+    "al-3786": {
+      "title": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+      "verdict": "spinoff",
+      "note": "Rebuild: závěr celé Rebuild série."
+    },
+    "al-21875": {
+      "title": "No Game, No Life Zero",
+      "verdict": "spinoff",
+      "note": "Prequel z dávné minulosti světa Disboard."
+    },
+    "al-153800": {
+      "title": "One-Punch Man Season 3",
+      "verdict": "ok",
+      "note": "Třetí řada."
+    },
+    "al-204747": {
+      "title": "One Punch Man Season 3 Part 2",
+      "verdict": "ok",
+      "note": "Druhá polovina 3. řady."
+    },
+    "al-136430": {
+      "title": "Vinland Saga Season 2",
+      "verdict": "ok",
+      "note": "Druhá řada, farmářský oblouk."
+    },
+    "al-213702": {
+      "title": "Witch Hat Atelier Season 2",
+      "verdict": "ok",
+      "note": "Druhá řada."
+    },
+    "tmdb-tv-225180-s2": {
+      "title": "Modrooký samuraj: 2. řada",
+      "verdict": "ok",
+      "note": "Druhá řada."
+    },
+    "al-204429": {
+      "title": "Chainsaw Man: Shikaku-hen",
+      "verdict": "ok",
+      "note": "Oblouk Assassins (Shikaku-hen), navazuje na film Reze."
+    }
+  },
+  "suggestions": [
+    {
+      "id": "zaklinac-sireny-z-hlubin",
+      "franchise_key": "tmdb-movie-666243",
+      "franchise": "Zaklínač: Vlčí sen",
+      "title": "Zaklínač: Sirény z hlubin",
+      "note": "Animovaný film Netflixu z roku 2025 ze světa Zaklínače.",
+      "url": "https://www.themoviedb.org/movie/1203329",
+      "add": {
+        "tmdb_type": "movie",
+        "tmdb_id": 1203329
+      }
+    },
+    {
+      "id": "evangelion-nova-serie",
+      "franchise_key": "al-30",
+      "franchise": "Neon Genesis Evangelion",
+      "title": "Evangelion (nový seriál)",
+      "note": "Ohlášený nový seriál od Khary a CloverWorks, scénář Yoko Taro; datum zatím neznámé.",
+      "url": "https://anilist.co/anime/208192",
+      "add": {
+        "anilist_id": 208192
+      }
+    }
+  ]
+}

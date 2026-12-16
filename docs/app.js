@@ -3,6 +3,9 @@ const REPO = "Brejslav/AnimeMonitor";
 const SETTINGS_PATH = "docs/settings.json";
 
 let data = { franchises: [] };
+let ai = { reviews: {}, suggestions: [] };
+const AI_HIDE = ["sestrih", "nekanon"];
+const VERDICT_CZ = { ok: "hlavní děj", spinoff: "spin-off", sestrih: "sestřih", nekanon: "nekánon" };
 let settings = { franchises: {} };
 let settingsSha = null;
 let filter = "news";
@@ -56,10 +59,12 @@ async function saveSettings() {
     status("Uloženo.");
   } else if (r.status === 409) {
     status("Nastavení se mezitím změnilo, načítám znovu…");
-    const mine = settings.franchises, myHidden = settings.hidden_entries;
+    const mine = settings;
     await loadSettings();
-    settings.franchises = { ...settings.franchises, ...mine };
-    if (myHidden) settings.hidden_entries = myHidden;
+    settings.franchises = { ...settings.franchises, ...mine.franchises };
+    for (const k of ["hidden_entries", "shown_entries", "dismissed_suggestions", "added_suggestions", "western", "anilist_extra"]) {
+      if (mine[k]) settings[k] = mine[k];
+    }
     saveSettings();
   } else {
     status(`Uložení selhalo (HTTP ${r.status}).`);
@@ -82,7 +87,17 @@ function stars(n) {
   return `<span class="stars" title="Moje hodnocení ${n}/5">${"★".repeat(full)}${"☆".repeat(5 - full)}</span>`;
 }
 
-const isHidden = (e) => (settings.hidden_entries || []).includes(e.id);
+const has = (k, id) => (settings[k] || []).includes(id);
+const review = (e) => ai.reviews?.[e.id];
+const aiHidden = (e) => AI_HIDE.includes(review(e)?.verdict) && !has("shown_entries", e.id);
+const isHidden = (e) => has("hidden_entries", e.id) || aiHidden(e);
+function toggleList(k, id, on) {
+  const s = new Set(settings[k] || []);
+  on ? s.add(id) : s.delete(id);
+  settings[k] = [...s];
+}
+const openTips = () => (ai.suggestions || []).filter((t) => !has("dismissed_suggestions", t.id) && !has("added_suggestions", t.id));
+const tipsOf = (f) => openTips().filter((t) => t.franchise_key === f.key);
 function news(f) { return f.entries.filter((e) => e.is_new && !isHidden(e)); }
 function older(f) { return f.entries.filter((e) => !e.seen && !e.is_new && !isHidden(e)); }
 function hiddenOf(f) { return f.entries.filter(isHidden); }
@@ -92,7 +107,7 @@ function visible(f) {
   if (query && !f.title.toLowerCase().includes(query) &&
       !f.entries.some((e) => (e.title || "").toLowerCase().includes(query))) return false;
   switch (filter) {
-    case "news": return p.watch && news(f).length > 0;
+    case "news": return p.watch && (news(f).length > 0 || tipsOf(f).length > 0);
     case "priority": return p.watch && p.priority;
     case "sleeping": return !p.watch;
     default: return p.watch;
@@ -105,8 +120,38 @@ function entryRow(e) {
     <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>
     <span class="muted">${esc(e.format)}</span>
     ${e.seen ? stars(e.my_score) : `<span class="date">${esc(e.date)}</span>`}
+    ${!e.seen && review(e) && review(e).verdict !== "ok" ? `<span class="ai ${esc(review(e).verdict)}" title="${esc(review(e).note)}">AI: ${esc(VERDICT_CZ[review(e).verdict] || review(e).verdict)}</span>` : ""}
     ${e.seen ? "" : `<button class="ghost small" data-hide="${esc(e.id)}" title="${isHidden(e) ? "Vrátit zpět" : "Skrýt (sestřih, nekánon…)"}">${isHidden(e) ? "vrátit" : "skrýt"}</button>`}
   </li>`;
+}
+
+function tipRow(t) {
+  const canAdd = t.add && (t.add.anilist_id || !t.franchise_key || western(t.franchise_key) ||
+    !String(t.franchise_key).startsWith("tmdb-"));
+  return `<li class="tip">
+    <span class="ai">AI tip</span>
+    ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>` : esc(t.title)}
+    <span class="muted">${esc(t.note)}</span>
+    ${canAdd ? `<button class="small" data-tip-add="${esc(t.id)}">přidat</button>` : ""}
+    <button class="ghost small" data-tip-dismiss="${esc(t.id)}">${canAdd ? "nezajímá" : "beru na vědomí"}</button>
+  </li>`;
+}
+
+function western(key) {
+  return (settings.western || []).find((w) => `tmdb-${w.tmdb_type}-${w.tmdb_id}` === key);
+}
+
+function addTip(t) {
+  const w = t.franchise_key && western(t.franchise_key);
+  if (t.add.anilist_id) {
+    settings.anilist_extra = [...new Set([...(settings.anilist_extra || []), t.add.anilist_id])];
+  } else if (w) {
+    w.extra = [...(w.extra || []), { ...t.add, seen: false }];
+  } else {
+    settings.western = [...(settings.western || []),
+      { name: t.title, query: t.title, tmdb_type: t.add.tmdb_type, tmdb_id: t.add.tmdb_id, seen: [] }];
+  }
+  toggleList("added_suggestions", t.id, true);
 }
 
 function card(f) {
@@ -115,6 +160,7 @@ function card(f) {
   const seen = f.entries.filter((e) => e.seen);
   const old = older(f);
   const hid = hiddenOf(f);
+  const tips = tipsOf(f);
   return `<article class="card ${p.priority ? "priority" : ""} ${p.watch ? "" : "sleeping"}">
     ${f.cover ? `<img src="${esc(f.cover)}" alt="" loading="lazy">` : `<img alt="">`}
     <div>
@@ -126,6 +172,7 @@ function card(f) {
         </div>
       </div>
       ${fresh.length ? `<ul class="entries">${fresh.map(entryRow).join("")}</ul>` : `<p class="muted">Žádné nové díly zatím nevíme.</p>`}
+      ${tips.length ? `<ul class="entries">${tips.map(tipRow).join("")}</ul>` : ""}
       ${old.length ? `<details><summary>Starší, co jsem neviděl (${old.length})</summary><ul class="entries">${old.map(entryRow).join("")}</ul></details>` : ""}
       ${hid.length ? `<details><summary>Skryté (${hid.length})</summary><ul class="entries">${hid.map(entryRow).join("")}</ul></details>` : ""}
       ${seen.length ? `<details><summary>Viděl jsem (${seen.length})</summary><ul class="entries">${seen.map(entryRow).join("")}</ul></details>` : ""}
@@ -136,17 +183,34 @@ function card(f) {
 function render() {
   const list = data.franchises.filter(visible)
     .sort((a, b) => (pref(b.key).priority - pref(a.key).priority) || a.title.localeCompare(b.title, "cs"));
+  const loose = filter === "news" ? openTips().filter((t) => !data.franchises.some((f) => f.key === t.franchise_key)) : [];
+  $("#tips").innerHTML = loose.length ? `<h2>Tipy od AI</h2><ul class="entries">${loose.map(tipRow).join("")}</ul>` : "";
+  $("#tips").hidden = !loose.length;
   $("#list").innerHTML = list.length ? list.map(card).join("")
     : `<p class="empty muted">${data.franchises.length ? "Nic tu není." : "Zatím žádná data. Bot je stáhne při prvním běhu."}</p>`;
   document.querySelectorAll(".filters button").forEach((b) => b.classList.toggle("active", b.dataset.filter === filter));
 }
 
 $("#list").addEventListener("click", (ev) => {
-  const id = ev.target.dataset?.hide;
+  const d = ev.target.dataset || {};
+  if (d.tipAdd || d.tipDismiss) {
+    const t = (ai.suggestions || []).find((x) => x.id === (d.tipAdd || d.tipDismiss));
+    if (!t) return;
+    if (d.tipAdd) { addTip(t); status("Přidáno. Bot ho načte při příštím běhu."); }
+    else toggleList("dismissed_suggestions", t.id, true);
+    scheduleSave();
+    render();
+    return;
+  }
+  const id = d.hide;
   if (!id) return;
-  const list = new Set(settings.hidden_entries || []);
-  list.has(id) ? list.delete(id) : list.add(id);
-  settings.hidden_entries = [...list];
+  const e = { id };
+  if (isHidden(e)) {
+    toggleList("hidden_entries", id, false);
+    if (aiHidden(e)) toggleList("shown_entries", id, true);
+  } else {
+    toggleList("hidden_entries", id, true);
+  }
   scheduleSave();
   render();
 });
@@ -174,7 +238,12 @@ $("#settings").addEventListener("close", async () => {
     const r = await fetch(`data.json?t=${Date.now()}`);
     if (r.ok) data = await r.json();
   } catch (e) { /* no data yet */ }
+  try {
+    const r = await fetch(`ai.json?t=${Date.now()}`);
+    if (r.ok) ai = await r.json();
+  } catch (e) { /* no AI review yet */ }
   await loadSettings();
-  if (data.updated) $("#updated").textContent = `Naposledy zkontrolováno ${new Date(data.updated).toLocaleString("cs-CZ")}`;
+  if (data.updated) $("#updated").textContent = `Naposledy zkontrolováno ${new Date(data.updated).toLocaleString("cs-CZ")}` +
+    (ai.updated ? ` · AI kontrola ${new Date(ai.updated).toLocaleDateString("cs-CZ")}` : "");
   render();
 })();

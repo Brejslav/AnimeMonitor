@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SETTINGS_FILE = ROOT / "docs" / "settings.json"
 DATA_FILE = ROOT / "docs" / "data.json"
 STATE_FILE = ROOT / "state" / "notified.json"
+AI_FILE = ROOT / "docs" / "ai.json"  # weekly AI review (written by the Claude task)
+AI_HIDE = {"sestrih", "nekanon"}  # AI verdicts hidden unless the user shows them again
 
 ANILIST_URL = "https://graphql.anilist.co"
 TMDB_URL = "https://api.themoviedb.org/3"
@@ -145,11 +147,15 @@ def fetch_media(ids):
     return out
 
 
-def crawl_franchises(seen_ids):
-    """Walk relations from every seen title. Returns all media found."""
+def crawl_franchises(seen_ids, extra_ids=()):
+    """Walk relations from every seen title. Returns all media found.
+
+    extra_ids are titles added by hand (AI tips) that AniList links only one way;
+    they are fetched but not crawled further.
+    """
     media = {}
     expand = set(seen_ids)  # titles whose relations we follow
-    todo = set(seen_ids)
+    todo = set(seen_ids) | set(extra_ids)
     while todo:
         log(f"AniList: fetching {len(todo)} titles")
         fetched = fetch_media(todo)
@@ -252,13 +258,14 @@ def build_anilist_franchises(user_list, media):
         for m in items:
             ul = user_list.get(m["id"], {})
             seen_it = ul.get("status") in SEEN_STATUSES
-            if not seen_it and (m["format"] not in WANTED_FORMATS
+            # Fresh announcements often have no format yet; keep those.
+            if not seen_it and ((m["format"] not in WANTED_FORMATS and m["format"] is not None)
                                 or (m.get("duration") or 99) < MIN_DURATION):
                 continue
             entries.append({
                 "id": f"al-{m['id']}",
                 "title": title_of(m),
-                "format": FORMAT_CZ.get(m["format"], m["format"]),
+                "format": FORMAT_CZ.get(m["format"], m["format"]) or "formát zatím neznámý",
                 "status": m["status"],
                 "status_cz": STATUS_CZ.get(m["status"], m["status"]),
                 "date": date_text(m["startDate"], m.get("season"), m.get("seasonYear")),
@@ -295,8 +302,64 @@ def tmdb_date(s):
     return f"{int(d)}. {int(m)}. {y}"
 
 
+def today():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def tv_entries(show, show_id, seen, rating):
+    """Season rows of one TMDB show (specials skipped)."""
+    title = show.get("name")
+    url = f"https://www.themoviedb.org/tv/{show_id}"
+    entries = []
+    for s in show.get("seasons", []):
+        if s["season_number"] == 0:
+            continue  # specials
+        air = s.get("air_date")
+        released = bool(air) and air <= today()
+        is_seen = s["season_number"] in seen
+        entries.append({
+            "id": f"tmdb-tv-{show_id}-s{s['season_number']}",
+            "title": f"{title}: {s['season_number']}. řada",
+            "format": "seriál",
+            "status": "FINISHED" if released else "NOT_YET_RELEASED",
+            "status_cz": "vyšlo" if released else "ohlášeno",
+            "date": tmdb_date(air),
+            "seen": is_seen,
+            "is_new": not is_seen and (not released or is_recent("FINISHED", iso_to_fuzzy(air))),
+            "my_score": rating if is_seen else None,
+            "url": f"{url}/season/{s['season_number']}",
+        })
+    if show.get("status") in ("Planned", "In Production") and not entries:
+        entries.append({"id": f"tmdb-tv-{show_id}-next", "title": f"{title}: další řada",
+                        "format": "seriál", "status": "NOT_YET_RELEASED", "status_cz": "ohlášeno",
+                        "date": "datum zatím neznámé", "seen": False, "is_new": True,
+                        "my_score": None, "url": url})
+    return entries
+
+
+def movie_entry(f, is_seen, rating):
+    rd = f.get("release_date")
+    released = bool(rd) and rd <= today()
+    return {
+        "id": f"tmdb-movie-{f['id']}",
+        "title": f.get("title"),
+        "format": "film",
+        "status": "FINISHED" if released else "NOT_YET_RELEASED",
+        "status_cz": "vyšlo" if released else "ohlášeno",
+        "date": tmdb_date(rd),
+        "seen": is_seen,
+        "is_new": not is_seen and (not released or is_recent("FINISHED", iso_to_fuzzy(rd))),
+        "my_score": rating if is_seen else None,
+        "url": f"https://www.themoviedb.org/movie/{f['id']}",
+    }
+
+
 def build_tmdb_franchise(item, token):
-    """One western title from settings → franchise with its seasons or films."""
+    """One western title from settings → franchise with its seasons or films.
+
+    item["extra"] lists further TMDB titles of the same franchise that TMDB itself
+    does not link (e.g. a second film outside the collection), added from AI tips.
+    """
     kind = item["tmdb_type"]
     if not item.get("tmdb_id"):
         found = tmdb(f"/search/{kind}", token, query=item["query"],
@@ -306,34 +369,13 @@ def build_tmdb_franchise(item, token):
             return None
         item["tmdb_id"] = found["results"][0]["id"]
     seen = set(item.get("seen", []))
-    entries = []
+    rating = item.get("rating")
     if kind == "tv":
         show = tmdb(f"/tv/{item['tmdb_id']}", token, language="cs-CZ")
         title = show.get("name")
         cover = show.get("poster_path")
         url = f"https://www.themoviedb.org/tv/{item['tmdb_id']}"
-        for s in show.get("seasons", []):
-            if s["season_number"] == 0:
-                continue  # specials
-            air = s.get("air_date")
-            released = bool(air) and air <= datetime.now(timezone.utc).strftime("%Y-%m-%d")
-            entries.append({
-                "id": f"tmdb-tv-{item['tmdb_id']}-s{s['season_number']}",
-                "title": f"{title}: {s['season_number']}. řada",
-                "format": "seriál",
-                "status": "FINISHED" if released else "NOT_YET_RELEASED",
-                "status_cz": "vyšlo" if released else "ohlášeno",
-                "date": tmdb_date(air),
-                "seen": s["season_number"] in seen,
-                "is_new": s["season_number"] not in seen and (not released or is_recent("FINISHED", iso_to_fuzzy(air))),
-                "my_score": item.get("rating") if s["season_number"] in seen else None,
-                "url": f"{url}/season/{s['season_number']}",
-            })
-        if show.get("status") in ("Planned", "In Production") and not entries:
-            entries.append({"id": f"tmdb-tv-{item['tmdb_id']}-next", "title": f"{title}: další řada",
-                            "format": "seriál", "status": "NOT_YET_RELEASED", "status_cz": "ohlášeno",
-                            "date": "datum zatím neznámé", "seen": False, "is_new": True,
-                            "my_score": None, "url": url})
+        entries = tv_entries(show, item["tmdb_id"], seen, rating)
     else:
         movie = tmdb(f"/movie/{item['tmdb_id']}", token, language="cs-CZ")
         title = movie.get("title")
@@ -343,52 +385,78 @@ def build_tmdb_franchise(item, token):
         coll = movie.get("belongs_to_collection")
         if coll:
             films = tmdb(f"/collection/{coll['id']}", token, language="cs-CZ").get("parts", [movie])
-        for f in sorted(films, key=lambda f: f.get("release_date") or "9999"):
-            rd = f.get("release_date")
-            released = bool(rd) and rd <= datetime.now(timezone.utc).strftime("%Y-%m-%d")
-            is_seen = f["id"] == item["tmdb_id"] or f["id"] in seen
-            entries.append({
-                "id": f"tmdb-movie-{f['id']}",
-                "title": f.get("title"),
-                "format": "film",
-                "status": "FINISHED" if released else "NOT_YET_RELEASED",
-                "status_cz": "vyšlo" if released else "ohlášeno",
-                "date": tmdb_date(rd),
-                "seen": is_seen,
-                "is_new": not is_seen and (not released or is_recent("FINISHED", iso_to_fuzzy(rd))),
-                "my_score": item.get("rating") if is_seen else None,
-                "url": f"https://www.themoviedb.org/movie/{f['id']}",
-            })
+        entries = [movie_entry(f, f["id"] == item["tmdb_id"] or f["id"] in seen, rating)
+                   for f in films]
+    known = {e["id"] for e in entries}
+    for x in item.get("extra", []):
+        try:
+            if x["tmdb_type"] == "tv":
+                show = tmdb(f"/tv/{x['tmdb_id']}", token, language="cs-CZ")
+                new = tv_entries(show, x["tmdb_id"], set(x.get("seen", [])), x.get("rating"))
+            else:
+                f = tmdb(f"/movie/{x['tmdb_id']}", token, language="cs-CZ")
+                new = [movie_entry(f, bool(x.get("seen")), x.get("rating"))]
+        except Exception as e:  # one broken extra must not drop the franchise
+            log(f"TMDB extra {x} failed: {e}")
+            continue
+        entries += [e for e in new if e["id"] not in known]
+        known |= {e["id"] for e in new}
     return {
         "key": f"tmdb-{kind}-{item['tmdb_id']}",
         "title": item.get("name") or title,
         "cover": f"https://image.tmdb.org/t/p/w342{cover}" if cover else None,
         "source": "TMDB",
         "url": url,
-        "my_score": item.get("rating"),
+        "my_score": rating,
         "entries": entries,
     }
 
 
 # ---------------------------------------------------------------- notify
 
-def news_of(franchises, settings):
+def is_hidden(eid, settings, ai):
+    """Hidden by hand, or by the AI review unless the user un-hid it."""
+    if eid in settings.get("hidden_entries", []):
+        return True
+    verdict = ai.get("reviews", {}).get(eid, {}).get("verdict")
+    return verdict in AI_HIDE and eid not in settings.get("shown_entries", [])
+
+
+def open_suggestions(ai, settings):
+    """AI tips the user has neither added nor dismissed."""
+    done = set(settings.get("dismissed_suggestions", [])) | set(settings.get("added_suggestions", []))
+    return [s for s in ai.get("suggestions", []) if s.get("id") not in done]
+
+
+def news_of(franchises, settings, ai=None):
     """Unseen entries in watched franchises, keyed by entry id → state string."""
+    ai = ai or {}
     prefs = settings.get("franchises", {})
-    hidden = set(settings.get("hidden_entries", []))
     news = {}
+    titles = {}
     for f in franchises:
+        titles[f["key"]] = f["title"]
         p = prefs.get(f["key"], {})
         if not p.get("watch", True):
             continue
         for e in f["entries"]:
-            if not e.get("is_new") or e["id"] in hidden:
+            if not e.get("is_new") or is_hidden(e["id"], settings, ai):
                 continue
             news[e["id"]] = {
                 "state": f"{e['status']}|{e['date']}",
                 "line": f"{f['title']}: {e['title']} ({e['format']}) – {e['status_cz']}, {e['date']}",
                 "priority": p.get("priority", False),
             }
+    for sug in open_suggestions(ai, settings):
+        fk = sug.get("franchise_key")
+        if fk and not prefs.get(fk, {}).get("watch", True):
+            continue
+        where = titles.get(fk, sug.get("franchise", ""))
+        news[f"ai-{sug['id']}"] = {
+            "state": "tip",
+            "line": f"Tip od AI ({where}): {sug['title']} – {sug.get('note', '')}".rstrip(" –"),
+            "priority": prefs.get(fk, {}).get("priority", False),
+        }
     return news
 
 
@@ -438,18 +506,14 @@ def save_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def main():
-    settings = load_json(SETTINGS_FILE, {})
+def collect(settings, token):
+    """Fetch everything and return the franchise list (no writing, no messages)."""
     user = settings.get("anilist_user", "Brejslav")
-    franchises = []
-
     user_list = fetch_user_list(user)
     seen_ids = [mid for mid, e in user_list.items() if e["status"] in SEEN_STATUSES]
     log(f"AniList: {len(seen_ids)} seen titles for {user}")
-    media = crawl_franchises(seen_ids)
-    franchises += build_anilist_franchises(user_list, media)
-
-    token = os.environ.get("TMDB_TOKEN")
+    media = crawl_franchises(seen_ids, settings.get("anilist_extra", []))
+    franchises = build_anilist_franchises(user_list, media)
     if token:
         for item in settings.get("western", []):
             try:
@@ -458,16 +522,25 @@ def main():
                     franchises.append(f)
             except Exception as e:  # one broken title must not stop the run
                 log(f"TMDB failed for {item.get('query')}: {e}")
-        save_json(SETTINGS_FILE, settings)  # keeps resolved tmdb_id values
-    else:
-        log("TMDB_TOKEN missing, skipping western titles")
-
     franchises.sort(key=lambda f: f["title"].lower())
+    return franchises
+
+
+def main():
+    settings = load_json(SETTINGS_FILE, {})
+    token = os.environ.get("TMDB_TOKEN")
+    if not token:
+        log("TMDB_TOKEN missing, skipping western titles")
+    franchises = collect(settings, token)
+    if token:
+        save_json(SETTINGS_FILE, settings)  # keeps resolved tmdb_id values
+
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     save_json(DATA_FILE, {"updated": now, "franchises": franchises})
 
+    ai = load_json(AI_FILE, {})
     old_state = load_json(STATE_FILE, {})
-    news = news_of(franchises, settings)
+    news = news_of(franchises, settings, ai)
     changed = changes(news, old_state)
     first_run = not STATE_FILE.exists()
     if changed and not first_run:
