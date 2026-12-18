@@ -569,24 +569,31 @@ def collect(settings, token):
 
 
 def stamp_changes(franchises, ai, now):
-    """Set entry["changed"] to the time its status, date, folder or AI verdict last changed.
+    """Set entry["changed"] to the time its status, date, VOD, folder or AI verdict last changed.
 
     The app lights up entries (and the folders holding them) changed since the user last looked.
     On the very first run nothing is marked, so the app does not light up everything at once.
+    Only fields known on both sides are compared, so adding a new field never lights up everything.
     """
     old = load_json(CHANGES_FILE, None)
     reviews = ai.get("reviews", {})
     new = {}
     for f in franchises:
         for e in f["entries"]:
-            fp = "|".join(str(x) for x in (e["status"], e["date"], e.get("vod", ""), e["is_new"], e["seen"],
-                                            reviews.get(e["id"], {}).get("verdict", "")))
+            fields = {"status": e["status"], "date": e["date"], "vod": e.get("vod", ""),
+                      "is_new": e["is_new"], "seen": e["seen"],
+                      "verdict": reviews.get(e["id"], {}).get("verdict", "")}
             prev = (old or {}).get(e["id"])
-            if prev and prev["fp"] == fp:
-                since = prev["since"]
-            else:
+            if prev is None:
                 since = now if old is not None else None
-            new[e["id"]] = {"fp": fp, "since": since}
+            else:
+                pf = prev.get("f")
+                if pf is None:  # old format "status|date|…": compare what it had
+                    parts = prev.get("fp", "").split("|")
+                    pf = {"status": parts[0], "date": parts[1] if len(parts) > 1 else ""}
+                same = all(pf[k] == fields[k] for k in pf if k in fields)
+                since = prev.get("since") if same else now
+            new[e["id"]] = {"f": fields, "since": since}
             e["changed"] = since
     save_json(CHANGES_FILE, new)
 
