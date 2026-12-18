@@ -21,8 +21,18 @@
       "tmdb_type": "movie",
       "seen": [],
       "rating": 4,
-      "tmdb_id": 666243
+      "tmdb_id": 666243,
+      "extra": [
+        {
+          "tmdb_type": "movie",
+          "tmdb_id": 1203329,
+          "seen": false
+        }
+      ]
     }
   ],
-  "hidden_entries": []
+  "hidden_entries": [],
+  "added_suggestions": [
+    "zaklinac-sireny-z-hlubin"
+  ]
 }
