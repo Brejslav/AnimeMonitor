@@ -1,7 +1,12 @@
 {
   "anilist_user": "Brejslav",
   "app_url": "https://brejslav.github.io/AnimeMonitor/",
-  "franchises": {},
+  "franchises": {
+    "al-20": {
+      "watch": false,
+      "priority": false
+    }
+  },
   "western": [
     {
       "name": "Modrooký samuraj",
