@@ -3,7 +3,7 @@
   "app_url": "https://brejslav.github.io/AnimeMonitor/",
   "franchises": {
     "al-20": {
-      "watch": false,
+      "watch": true,
       "priority": false
     }
   },
