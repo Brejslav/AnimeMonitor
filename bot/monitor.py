@@ -591,7 +591,8 @@ def stamp_changes(franchises, ai, now):
                 if pf is None:  # old format "status|date|…": compare what it had
                     parts = prev.get("fp", "").split("|")
                     pf = {"status": parts[0], "date": parts[1] if len(parts) > 1 else ""}
-                same = all(pf[k] == fields[k] for k in pf if k in fields)
+                # Moving to "Starší" just because a year passed is not news: is_new is not compared.
+                same = all(pf[k] == fields[k] for k in pf if k in fields and k != "is_new")
                 since = prev.get("since") if same else now
             new[e["id"]] = {"f": fields, "since": since}
             e["changed"] = since
