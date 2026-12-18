@@ -76,7 +76,9 @@ Piš česky, krátce a věcně. Nic jiného v repozitáři neměň.
    Opravuj, dokud nevypíše `OK`.
 8. Ulož jen `docs/ai.json`: `git add docs/ai.json && git commit -m "AI kontrola: <datum>"`
    a pošli ho na větev `claude/ai-kontrola`: `git push -f origin claude/ai-kontrola`. Do `main` nic neposílej.
-   Workflow bota si soubor z větve `claude/ai-kontrola` vezme sám.
+   Pak spusť páteční běh bota, ať nečeká na plánovač GitHubu:
+   `gh api -X POST repos/Brejslav/AnimeMonitor/actions/workflows/monitor.yml/dispatches -f ref=main`.
+   Bot si soubor z větve `claude/ai-kontrola` vezme sám a pošle Mildovi zprávu.
 9. Na závěr napiš krátké shrnutí: kolik dílů jsi posoudil, co se skrylo, jaké jsou nové tipy a co jsi přečetl ze screenshotů.
 
 ## Tvar souboru `docs/ai.json`

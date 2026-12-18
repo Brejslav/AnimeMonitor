@@ -3,9 +3,12 @@ name: Denní upozornění na vydání
 on:
   schedule:
     # 9:00 v Praze. GitHub počítá v UTC: v létě je 9:00 = 7:00 UTC, v zimě 8:00 UTC.
-    # Spouští se v obou časech, skript sám přeskočí běh před devátou.
-    - cron: "0 7 * * *"
-    - cron: "0 8 * * *"
+    # Spouští se několikrát, skript přeskočí běh před devátou a každé vydání pošle jen jednou.
+    # GitHub plánované běhy občas zpozdí nebo vynechá, proto víc pokusů a minuta mimo celou hodinu.
+    - cron: "13 7 * * *"
+    - cron: "13 8 * * *"
+    - cron: "43 8 * * *"
+    - cron: "43 9 * * *"
   workflow_dispatch: {}
 
 permissions:

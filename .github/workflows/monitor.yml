@@ -3,7 +3,9 @@ name: Týdenní kontrola anime
 on:
   schedule:
     # Pátek 12:00 v Praze. GitHub počítá v UTC: 11:00 UTC = 12:00 v zimě, 13:00 v létě.
-    - cron: "0 11 * * 5"
+    # Hlavně ho spouští páteční AI kontrola v Claude hned po sobě; tohle je záloha.
+    # Minuta mimo celou hodinu, protože GitHub plánované běhy v celou hodinu často zpozdí nebo vynechá.
+    - cron: "37 11 * * 5"
   workflow_dispatch: {}
 
 permissions:
