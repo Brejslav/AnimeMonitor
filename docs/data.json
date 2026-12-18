@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T10:37+00:00",
+  "updated": "2026-12-18T12:44+00:00",
   "franchises": [
     {
       "key": "al-16498",
@@ -19,7 +19,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/16498"
+          "url": "https://anilist.co/anime/16498",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-21281",
@@ -31,7 +32,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/21281"
+          "url": "https://anilist.co/anime/21281",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-20958",
@@ -43,7 +45,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/20958"
+          "url": "https://anilist.co/anime/20958",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-99147",
@@ -55,7 +58,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/99147"
+          "url": "https://anilist.co/anime/99147",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-104578",
@@ -67,7 +71,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/104578"
+          "url": "https://anilist.co/anime/104578",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-110277",
@@ -79,7 +84,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/110277"
+          "url": "https://anilist.co/anime/110277",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-131681",
@@ -91,7 +97,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/131681"
+          "url": "https://anilist.co/anime/131681",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -113,7 +120,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/10218"
+          "url": "https://anilist.co/anime/10218",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-12113",
@@ -125,7 +133,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/12113"
+          "url": "https://anilist.co/anime/12113",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-12115",
@@ -137,7 +146,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/12115"
+          "url": "https://anilist.co/anime/12115",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-21560",
@@ -149,7 +159,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/21560"
+          "url": "https://anilist.co/anime/21560",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-97643",
@@ -161,7 +172,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/97643"
+          "url": "https://anilist.co/anime/97643",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-155011",
@@ -173,7 +185,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/155011"
+          "url": "https://anilist.co/anime/155011",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -195,7 +208,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/130003"
+          "url": "https://anilist.co/anime/130003",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-165253",
@@ -207,7 +221,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/165253"
+          "url": "https://anilist.co/anime/165253",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-171099",
@@ -219,7 +234,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/171099"
+          "url": "https://anilist.co/anime/171099",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-219282",
@@ -231,7 +247,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/219282"
+          "url": "https://anilist.co/anime/219282",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-186712",
@@ -243,7 +260,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/186712"
+          "url": "https://anilist.co/anime/186712",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -265,7 +283,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/141391"
+          "url": "https://anilist.co/anime/141391",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-175914",
@@ -277,7 +296,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/175914"
+          "url": "https://anilist.co/anime/175914",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -299,7 +319,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/127230"
+          "url": "https://anilist.co/anime/127230",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-171627",
@@ -311,7 +332,21 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/171627"
+          "url": "https://anilist.co/anime/171627",
+          "changed": "2026-12-18T12:44+00:00"
+        },
+        {
+          "id": "al-204429",
+          "title": "Chainsaw Man: Shikaku-hen",
+          "format": "formát zatím neznámý",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "datum zatím neznámé",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/204429",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -333,7 +368,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 3,
-          "url": "https://anilist.co/anime/207141"
+          "url": "https://anilist.co/anime/207141",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -355,7 +391,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/171018"
+          "url": "https://anilist.co/anime/171018",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-185660",
@@ -367,7 +404,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/185660"
+          "url": "https://anilist.co/anime/185660",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-198966",
@@ -379,7 +417,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/198966"
+          "url": "https://anilist.co/anime/198966",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -401,7 +440,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/101922"
+          "url": "https://anilist.co/anime/101922",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-112151",
@@ -413,7 +453,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/112151"
+          "url": "https://anilist.co/anime/112151",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-129874",
@@ -425,7 +466,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/129874"
+          "url": "https://anilist.co/anime/129874",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-142329",
@@ -437,7 +479,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/142329"
+          "url": "https://anilist.co/anime/142329",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-145139",
@@ -449,7 +492,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/145139"
+          "url": "https://anilist.co/anime/145139",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-166240",
@@ -461,7 +505,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 3,
-          "url": "https://anilist.co/anime/166240"
+          "url": "https://anilist.co/anime/166240",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-178788",
@@ -473,7 +518,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 3,
-          "url": "https://anilist.co/anime/178788"
+          "url": "https://anilist.co/anime/178788",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-195200",
@@ -485,7 +531,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/195200"
+          "url": "https://anilist.co/anime/195200",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-195201",
@@ -497,7 +544,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/195201"
+          "url": "https://anilist.co/anime/195201",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -519,7 +567,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/98460"
+          "url": "https://anilist.co/anime/98460",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -541,7 +590,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/154587"
+          "url": "https://anilist.co/anime/154587",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-182255",
@@ -553,7 +603,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/182255"
+          "url": "https://anilist.co/anime/182255",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-209939",
@@ -565,7 +616,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/209939"
+          "url": "https://anilist.co/anime/209939",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -587,7 +639,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 3,
-          "url": "https://anilist.co/anime/178025"
+          "url": "https://anilist.co/anime/178025",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-204436",
@@ -599,7 +652,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/204436"
+          "url": "https://anilist.co/anime/204436",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -621,7 +675,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/128893"
+          "url": "https://anilist.co/anime/128893",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-166613",
@@ -633,7 +688,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/166613"
+          "url": "https://anilist.co/anime/166613",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -655,7 +711,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/113415"
+          "url": "https://anilist.co/anime/113415",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-131573",
@@ -667,7 +724,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 3,
-          "url": "https://anilist.co/anime/131573"
+          "url": "https://anilist.co/anime/131573",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-145064",
@@ -679,7 +737,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 3,
-          "url": "https://anilist.co/anime/145064"
+          "url": "https://anilist.co/anime/145064",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-192809",
@@ -691,7 +750,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/192809"
+          "url": "https://anilist.co/anime/192809",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-204066",
@@ -703,7 +763,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/204066"
+          "url": "https://anilist.co/anime/204066",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-172463",
@@ -715,7 +776,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 2,
-          "url": "https://anilist.co/anime/172463"
+          "url": "https://anilist.co/anime/172463",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-209895",
@@ -727,7 +789,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/209895"
+          "url": "https://anilist.co/anime/209895",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -749,7 +812,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/97986"
+          "url": "https://anilist.co/anime/97986",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-101343",
@@ -761,7 +825,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/101343"
+          "url": "https://anilist.co/anime/101343",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-101344",
@@ -773,7 +838,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/101344"
+          "url": "https://anilist.co/anime/101344",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-100643",
@@ -785,7 +851,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/100643"
+          "url": "https://anilist.co/anime/100643",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-114745",
@@ -797,7 +864,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/114745"
+          "url": "https://anilist.co/anime/114745",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-160275",
@@ -809,7 +877,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/160275"
+          "url": "https://anilist.co/anime/160275",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-218721",
@@ -821,7 +890,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/218721"
+          "url": "https://anilist.co/anime/218721",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -843,7 +913,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://www.themoviedb.org/tv/225180/season/1"
+          "url": "https://www.themoviedb.org/tv/225180/season/1",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "tmdb-tv-225180-s2",
@@ -855,7 +926,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://www.themoviedb.org/tv/225180/season/2"
+          "url": "https://www.themoviedb.org/tv/225180/season/2",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -877,7 +949,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/20"
+          "url": "https://anilist.co/anime/20",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-442",
@@ -889,7 +962,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/442"
+          "url": "https://anilist.co/anime/442",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-936",
@@ -901,7 +975,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/936"
+          "url": "https://anilist.co/anime/936",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-2144",
@@ -913,7 +988,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/2144"
+          "url": "https://anilist.co/anime/2144",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-1735",
@@ -925,7 +1001,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/1735"
+          "url": "https://anilist.co/anime/1735",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-2472",
@@ -937,7 +1014,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/2472"
+          "url": "https://anilist.co/anime/2472",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-4437",
@@ -949,7 +1027,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/4437"
+          "url": "https://anilist.co/anime/4437",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-6325",
@@ -961,7 +1040,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/6325"
+          "url": "https://anilist.co/anime/6325",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-8246",
@@ -973,7 +1053,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/8246"
+          "url": "https://anilist.co/anime/8246",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-10589",
@@ -985,7 +1066,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/10589"
+          "url": "https://anilist.co/anime/10589",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-10686",
@@ -997,7 +1079,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/10686"
+          "url": "https://anilist.co/anime/10686",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-13667",
@@ -1009,7 +1092,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/13667"
+          "url": "https://anilist.co/anime/13667",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-16870",
@@ -1021,7 +1105,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/16870"
+          "url": "https://anilist.co/anime/16870",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-21220",
@@ -1033,7 +1118,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/21220"
+          "url": "https://anilist.co/anime/21220",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-97938",
@@ -1045,7 +1131,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/97938"
+          "url": "https://anilist.co/anime/97938",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-165523",
@@ -1057,7 +1144,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/165523"
+          "url": "https://anilist.co/anime/165523",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -1079,7 +1167,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 5,
-          "url": "https://anilist.co/anime/30"
+          "url": "https://anilist.co/anime/30",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-32",
@@ -1091,7 +1180,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/32"
+          "url": "https://anilist.co/anime/32",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-2759",
@@ -1103,7 +1193,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/2759"
+          "url": "https://anilist.co/anime/2759",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-3784",
@@ -1115,7 +1206,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/3784"
+          "url": "https://anilist.co/anime/3784",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-3785",
@@ -1127,7 +1219,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/3785"
+          "url": "https://anilist.co/anime/3785",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-3786",
@@ -1139,7 +1232,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/3786"
+          "url": "https://anilist.co/anime/3786",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -1161,7 +1255,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/19815"
+          "url": "https://anilist.co/anime/19815",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-21875",
@@ -1173,7 +1268,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/21875"
+          "url": "https://anilist.co/anime/21875",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -1183,7 +1279,7 @@
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21087-B5DHjqZ3kW4b.jpg",
       "source": "AniList",
       "url": "https://anilist.co/anime/21087",
-      "my_score": 3.5,
+      "my_score": 3.7,
       "entries": [
         {
           "id": "al-21087",
@@ -1195,7 +1291,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/21087"
+          "url": "https://anilist.co/anime/21087",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-97668",
@@ -1207,7 +1304,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 3,
-          "url": "https://anilist.co/anime/97668"
+          "url": "https://anilist.co/anime/97668",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-153800",
@@ -1216,10 +1314,11 @@
           "status": "FINISHED",
           "status_cz": "vyšlo",
           "date": "12. 10. 2025",
-          "seen": false,
+          "seen": true,
           "is_new": false,
-          "my_score": null,
-          "url": "https://anilist.co/anime/153800"
+          "my_score": 4,
+          "url": "https://anilist.co/anime/153800",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-204747",
@@ -1231,7 +1330,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/204747"
+          "url": "https://anilist.co/anime/204747",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -1253,7 +1353,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 3,
-          "url": "https://anilist.co/anime/170206"
+          "url": "https://anilist.co/anime/170206",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -1275,7 +1376,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/101348"
+          "url": "https://anilist.co/anime/101348",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-136430",
@@ -1287,7 +1389,8 @@
           "seen": false,
           "is_new": false,
           "my_score": null,
-          "url": "https://anilist.co/anime/136430"
+          "url": "https://anilist.co/anime/136430",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -1309,7 +1412,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://anilist.co/anime/147105"
+          "url": "https://anilist.co/anime/147105",
+          "changed": "2026-12-18T12:44+00:00"
         },
         {
           "id": "al-213702",
@@ -1321,7 +1425,8 @@
           "seen": false,
           "is_new": true,
           "my_score": null,
-          "url": "https://anilist.co/anime/213702"
+          "url": "https://anilist.co/anime/213702",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     },
@@ -1343,7 +1448,8 @@
           "seen": true,
           "is_new": false,
           "my_score": 4,
-          "url": "https://www.themoviedb.org/movie/666243"
+          "url": "https://www.themoviedb.org/movie/666243",
+          "changed": "2026-12-18T12:44+00:00"
         }
       ]
     }
