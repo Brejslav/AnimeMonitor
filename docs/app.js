@@ -11,7 +11,7 @@ const VERDICT_CZ = { ok: "hlavní děj", spinoff: "spin-off", sestrih: "sestřih
 const ACK_KEY = "acked_changes";
 const ackAtLoad = JSON.parse(localStorage.getItem(ACK_KEY) || "{}");
 const openedNow = new Set();  // folders opened in this visit: their dot goes out, rows stay lit
-const isChanged = (e) => !e.seen && !!e.changed && e.changed > (ackAtLoad[e.id] || "");
+const isChanged = (e) => !e.seen && !isHidden(e) && !!e.changed && e.changed > (ackAtLoad[e.id] || "");
 const dotted = (list) => list.some((e) => isChanged(e) && !openedNow.has(e.id));
 function ack(list) {
   const a = JSON.parse(localStorage.getItem(ACK_KEY) || "{}");
