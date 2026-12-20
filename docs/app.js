@@ -487,15 +487,14 @@ async function uploadFiles(files) {
 
 $("#add-file").addEventListener("change", (ev) => uploadFiles([...ev.target.files]));
 
-// Ctrl+V: a screenshot from the clipboard goes straight to the ČSFD tab and uploads.
+// Ctrl+V: only while "Viděl jsem" is open on the ČSFD screenshot tab.
 document.addEventListener("paste", (ev) => {
+  if (!$("#add").open || add.src !== "shot") return;
   const files = [...(ev.clipboardData?.items || [])]
     .filter((i) => i.kind === "file" && i.type.startsWith("image/"))
     .map((i, n) => { const f = i.getAsFile(); return new File([f], `schranka-${n}.${(f.type.split("/")[1] || "png")}`, { type: f.type }); });
   if (!files.length) return;
   ev.preventDefault();
-  if (!$("#add").open) $("#add").showModal();
-  $('#add-source [data-src="shot"]').click();
   uploadFiles(files);
 });
 
