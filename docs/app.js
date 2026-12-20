@@ -472,8 +472,7 @@ async function loadPending() {
     </li>`).join("")}</ul>` : "";
 }
 
-$("#add-file").addEventListener("change", async (ev) => {
-  const files = [...ev.target.files];
+async function uploadFiles(files) {
   if (!files.length) return;
   if (!token()) { addStatus("Pro nahrání vlož v nastavení (⚙) klíč z GitHubu."); return; }
   let ok = 0;
@@ -481,9 +480,23 @@ $("#add-file").addEventListener("change", async (ev) => {
     addStatus(`Nahrávám ${ok + 1}/${files.length}…`);
     try { await uploadShot(f); ok++; } catch (e) { addStatus(`Nahrání ${f.name} selhalo: ${e.message}`); return; }
   }
-  ev.target.value = "";
+  $("#add-file").value = "";
   addStatus(`Nahráno ${ok}. V pátek to AI přečte a zapíše, do té doby to uvidíš nahoře v „Čeká na zpracování“.`);
   setTimeout(loadPending, 1500);
+}
+
+$("#add-file").addEventListener("change", (ev) => uploadFiles([...ev.target.files]));
+
+// Ctrl+V: a screenshot from the clipboard goes straight to the ČSFD tab and uploads.
+document.addEventListener("paste", (ev) => {
+  const files = [...(ev.clipboardData?.items || [])]
+    .filter((i) => i.kind === "file" && i.type.startsWith("image/"))
+    .map((i, n) => { const f = i.getAsFile(); return new File([f], `schranka-${n}.${(f.type.split("/")[1] || "png")}`, { type: f.type }); });
+  if (!files.length) return;
+  ev.preventDefault();
+  if (!$("#add").open) $("#add").showModal();
+  $('#add-source [data-src="shot"]').click();
+  uploadFiles(files);
 });
 
 (async function init() {
