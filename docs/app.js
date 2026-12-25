@@ -95,8 +95,13 @@ function pref(key) {
 
 function stars(n) {
   if (!n) return "";
-  const full = Math.round(n);
-  return `<span class="stars" title="Moje hodnocení ${n}/5">${"★".repeat(full)}${"☆".repeat(5 - full)}</span>`;
+  return `<span class="stars" title="Moje hodnocení ${n}/5">${[1, 2, 3, 4, 5].map((i) => starChar(i, n)).join("")}</span>`;
+}
+
+// The i-th star of a rating n, drawn by halves.
+function starChar(i, n) {
+  const r = Math.round(n * 2) / 2;
+  return i <= r ? "★" : i - 0.5 === r ? `<span class="half">☆</span>` : "☆";
 }
 
 const has = (k, id) => (settings[k] || []).includes(id);
@@ -346,7 +351,7 @@ function addStatus(msg) { $("#add-status").textContent = msg || ""; }
 
 function renderStars() {
   $("#add-stars").innerHTML = [1, 2, 3, 4, 5].map((n) =>
-    `<button type="button" data-star="${n}" title="${n}/5">${n <= add.stars ? "★" : "☆"}</button>`).join("");
+    `<button type="button" data-star="${n}" title="${n}/5, levá půlka ${n - 0.5}/5">${starChar(n, add.stars)}</button>`).join("");
   $("#add-save").disabled = !(add.pick && add.stars);
 }
 
@@ -434,7 +439,14 @@ $("#add-results").addEventListener("click", (ev) => {
   $("#add-pick").hidden = false;
   renderResults(); renderStars();
 });
-$("#add-stars").addEventListener("click", (ev) => { const n = ev.target.dataset?.star; if (n) { add.stars = Number(n); renderStars(); } });
+$("#add-stars").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-star]");
+  if (!b) return;
+  const box = b.getBoundingClientRect();
+  const left = ev.detail > 0 && ev.clientX < box.left + box.width / 2; // detail 0 = keyboard
+  add.stars = Number(b.dataset.star) - (left ? 0.5 : 0);
+  renderStars();
+});
 $("#add-save").addEventListener("click", saveAdd);
 
 // Screenshots go to inbox/ in the repo; the Friday AI check reads them.
