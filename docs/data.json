@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T21:33+00:00",
+  "updated": "2026-12-25T23:23+00:00",
   "franchises": [
     {
       "key": "al-20755",
@@ -1616,6 +1616,76 @@
           "changed": "2026-12-25T09:38+00:00"
         }
       ]
+    }
+  ],
+  "waiting": [
+    {
+      "id": "wait-al-205130",
+      "title": "Historié",
+      "waiting": true,
+      "seen": false,
+      "is_new": true,
+      "media": "al-205130",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205130-oasZ91IQMhMN.jpg",
+      "url": "https://anilist.co/anime/205130",
+      "format": "seriál",
+      "status": "NOT_YET_RELEASED",
+      "status_cz": "ohlášeno",
+      "date": "9. 1. 2027",
+      "note": "",
+      "note_url": "",
+      "changed": null
+    },
+    {
+      "id": "wait-al-197620",
+      "title": "Sekiro: No Defeat",
+      "waiting": true,
+      "seen": false,
+      "is_new": true,
+      "media": "al-197620",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197620-COEsbB1otIdR.png",
+      "url": "https://anilist.co/anime/197620",
+      "format": "seriál",
+      "status": "NOT_YET_RELEASED",
+      "status_cz": "ohlášeno",
+      "date": "6. 1. 2027",
+      "note": "",
+      "note_url": "",
+      "changed": null
+    },
+    {
+      "id": "wait-al-211496",
+      "title": "Kagurabachi",
+      "waiting": true,
+      "seen": false,
+      "is_new": true,
+      "media": "al-211496",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211496-zBucCHCPFFgy.png",
+      "url": "https://anilist.co/anime/211496",
+      "format": "seriál",
+      "status": "NOT_YET_RELEASED",
+      "status_cz": "ohlášeno",
+      "date": "3. 4. 2027",
+      "note": "",
+      "note_url": "",
+      "changed": null
+    },
+    {
+      "id": "wait-al-195350",
+      "title": "ELECEED",
+      "waiting": true,
+      "seen": false,
+      "is_new": true,
+      "media": "al-195350",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195350-pceoSf9RvMkl.jpg",
+      "url": "https://anilist.co/anime/195350",
+      "format": "seriál",
+      "status": "NOT_YET_RELEASED",
+      "status_cz": "ohlášeno",
+      "date": "duben 2027",
+      "note": "Vysílání oznámeno na duben 2027, přesný den zatím ne.",
+      "note_url": "https://www.animenewsnetwork.com/news/2026-10-21/eleceed-tv-anime-english-subtitled-trailer-reveals-april-2027-delay/.243063",
+      "changed": null
     }
   ]
 }

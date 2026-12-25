@@ -1153,5 +1153,49 @@
       "verdict": ""
     },
     "since": "2026-12-25T09:38+00:00"
+  },
+  "wait-al-205130": {
+    "f": {
+      "status": "NOT_YET_RELEASED",
+      "date": "9. 1. 2027",
+      "vod": "",
+      "is_new": true,
+      "seen": false,
+      "verdict": ""
+    },
+    "since": null
+  },
+  "wait-al-197620": {
+    "f": {
+      "status": "NOT_YET_RELEASED",
+      "date": "6. 1. 2027",
+      "vod": "",
+      "is_new": true,
+      "seen": false,
+      "verdict": ""
+    },
+    "since": null
+  },
+  "wait-al-211496": {
+    "f": {
+      "status": "NOT_YET_RELEASED",
+      "date": "3. 4. 2027",
+      "vod": "",
+      "is_new": true,
+      "seen": false,
+      "verdict": ""
+    },
+    "since": null
+  },
+  "wait-al-195350": {
+    "f": {
+      "status": "NOT_YET_RELEASED",
+      "date": "duben 2027",
+      "vod": "",
+      "is_new": true,
+      "seen": false,
+      "verdict": ""
+    },
+    "since": null
   }
 }
