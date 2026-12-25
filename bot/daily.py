@@ -19,14 +19,6 @@ RELEASED_FILE = m.ROOT / "state" / "released.json"
 SEND_HOUR = 9  # Prague time; GitHub runs this at 7 and 8 UTC, the earlier one is skipped in winter
 
 
-def exact_date(text):
-    try:
-        d, mo, y = (int(x) for x in text.replace(" ", "").split("."))
-        return f"{y:04d}-{mo:02d}-{d:02d}"
-    except ValueError:
-        return None
-
-
 def main():
     now = datetime.now(ZoneInfo("Europe/Prague"))
     if now.hour < SEND_HOUR and "--now" not in sys.argv:
@@ -48,10 +40,10 @@ def main():
         for e in f["entries"]:
             if e["seen"] or m.is_hidden(e["id"], settings, ai):
                 continue
-            if exact_date(e["date"]) == today:
+            if m.exact_date(e["date"]) == today:
                 what = "film v kinech (premiéra)" if e["format"] == "film" else f"{e['format']}, začíná vycházet"
                 key = e["id"]
-            elif e.get("vod") and exact_date(e["vod"]) == today:
+            elif e.get("vod") and m.exact_date(e["vod"]) == today:
                 what = "film vychází na VOD"
                 key = e["id"] + "-vod"
             else:
@@ -61,6 +53,13 @@ def main():
             sent[key] = today
             lines.append((not p.get("priority", False),
                           ("⭐ " if p.get("priority") else "• ") + f"{f['title']}: {e['title']} – {what}"))
+    for e in data.get("waiting", []):
+        if e["id"] in sent or e["media"] in sent or m.exact_date(e["date"]) != today:
+            continue
+        if not any(w["id"] == e["id"] for w in settings.get("waiting", [])):
+            continue  # removed in the app since the weekly run
+        sent[e["id"]] = today
+        lines.append((False, f"⏳ {e['title']} – na tohle čekáš" + (f" ({e['format']})" if e["format"] else "")))
     if not lines:
         m.log(f"{today}: nothing released today")
         return

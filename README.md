@@ -56,6 +56,13 @@ Každý pátek v 11:00 (hodinu před botem) spustí naplánovaná úloha v Claud
 - Svítící tečka u franšízy, složky a dílu znamená změnu od tvé poslední návštěvy (kromě „Viděl jsem“). Rozkliknutím složky zhasne.
   Co jsi už viděl, si pamatuje každý prohlížeč zvlášť.
 
+## Očekávám
+
+Záložka **Očekávám** hlídá anime, na která čekáš. Napiš název, vyber ho z nabídky AniListu, nebo přidej jen název
+(bot ho každý týden zkusí dohledat). Každý pátek se zkontroluje datum; když ho AniList přesně nezná, hledá ho AI
+kontrola na webu. Změna data přijde v pátečním přehledu a v den vydání přijde zpráva. Ukládá se do `waiting`
+v `docs/settings.json`.
+
 ## Přidání zhlédnutého díla
 
 V appce tlačítko **+ Viděl jsem**:

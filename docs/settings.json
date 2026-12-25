@@ -39,5 +39,27 @@
   "hidden_entries": [],
   "added_suggestions": [
     "zaklinac-sireny-z-hlubin"
+  ],
+  "waiting": [
+    {
+      "id": "wait-al-205130",
+      "name": "Historié",
+      "anilist_id": 205130
+    },
+    {
+      "id": "wait-al-197620",
+      "name": "Sekiro: No Defeat",
+      "anilist_id": 197620
+    },
+    {
+      "id": "wait-al-211496",
+      "name": "Kagurabachi",
+      "anilist_id": 211496
+    },
+    {
+      "id": "wait-al-195350",
+      "name": "Eleceed",
+      "anilist_id": 195350
+    }
   ]
 }

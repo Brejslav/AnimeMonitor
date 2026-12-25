@@ -47,6 +47,10 @@ dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--c
   max-width: 480px; }
 dialog input { width: 100%; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line);
   background: var(--bg); color: var(--ink); }
+#waiting-query { width: 100%; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); }
+.waiting .date { font-size: 16px; }
+.badge.UNKNOWN { color: var(--muted); }
 dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; }
 footer { margin-top: 32px; }
 .empty { padding: 32px; text-align: center; }

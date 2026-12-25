@@ -33,10 +33,14 @@ def todo():
     inbox = sorted(str(p.relative_to(m.ROOT)) for p in (m.ROOT / "inbox").glob("*")
                    if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
     prefs = settings.get("franchises", {})
+    waiting = m.collect_waiting(settings, {})  # AniList only, without what the AI found last time
     out = {"to_review": [], "franchises": [], "existing_suggestions": ai.get("suggestions", []),
            "dismissed_suggestions": settings.get("dismissed_suggestions", []),
            "added_suggestions": settings.get("added_suggestions", []),
-           "inbox_screenshots": [f for f in inbox if f not in done]}
+           "inbox_screenshots": [f for f in inbox if f not in done],
+           "waiting": [{"id": w["id"], "title": w["title"], "status": w["status"], "date": w["date"], "url": w["url"],
+                        "exact": bool(m.exact_date(w["date"])), "ai_last_time": ai.get("waiting", {}).get(w["id"])}
+                       for w in waiting]}
     for f in franchises:
         watch = prefs.get(f["key"], {}).get("watch", True)
         out["franchises"].append({
@@ -85,6 +89,9 @@ def check():
                 errors.append(f"inbox {i['file']}: potřebuje anilist_id, nebo tmdb_type a tmdb_id (jinak unclear)")
             elif not i.get("unclear") and i.get("stars") not in {n / 2 for n in range(1, 11)}:
                 errors.append(f"inbox {i['file']}: stars musí být 0.5–5 po půlkách")
+        for wid, w in ai.get("waiting", {}).items():
+            if not w.get("date") or not w.get("url"):
+                errors.append(f"waiting {wid}: chybí date nebo url")
     for e in errors:
         print(e, file=sys.stderr)
     print("OK" if not errors else f"{len(errors)} chyb")
