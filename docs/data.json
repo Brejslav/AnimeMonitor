@@ -1,6 +1,69 @@
 {
-  "updated": "2026-12-25T17:55+00:00",
+  "updated": "2026-12-25T21:22+00:00",
   "franchises": [
+    {
+      "key": "al-20755",
+      "title": "Assassination Classroom",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20755-dWrhs569YGUO.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/20755",
+      "my_score": 4.0,
+      "entries": [
+        {
+          "id": "al-20755",
+          "title": "Assassination Classroom",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "10. 1. 2015",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/20755",
+          "changed": "2026-12-25T21:22+00:00"
+        },
+        {
+          "id": "al-21170",
+          "title": "Assassination Classroom Second Season",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "8. 1. 2016",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/21170",
+          "changed": "2026-12-25T21:22+00:00"
+        },
+        {
+          "id": "al-97985",
+          "title": "Koro Sensei Quest!",
+          "format": "web seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "23. 12. 2016",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://anilist.co/anime/97985",
+          "changed": "2026-12-25T21:22+00:00"
+        },
+        {
+          "id": "al-198373",
+          "title": "Assassination Classroom the Movie: Our Time",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "20. 3. 2026",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/198373",
+          "vod": "23. 7. 2026",
+          "changed": "2026-12-25T21:22+00:00"
+        }
+      ]
+    },
     {
       "key": "al-16498",
       "title": "Attack on Titan",
@@ -1368,6 +1431,81 @@
           "my_score": 3,
           "url": "https://anilist.co/anime/170206",
           "changed": null
+        }
+      ]
+    },
+    {
+      "key": "al-161645",
+      "title": "The Apothecary Diaries",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx161645-QLbzHXiYRgV2.jpg",
+      "source": "AniList",
+      "url": "https://anilist.co/anime/161645",
+      "my_score": 4.5,
+      "entries": [
+        {
+          "id": "al-161645",
+          "title": "The Apothecary Diaries",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "22. 10. 2023",
+          "seen": true,
+          "is_new": false,
+          "my_score": 5,
+          "url": "https://anilist.co/anime/161645",
+          "changed": "2026-12-25T21:22+00:00"
+        },
+        {
+          "id": "al-176301",
+          "title": "The Apothecary Diaries Season 2",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "10. 1. 2025",
+          "seen": true,
+          "is_new": false,
+          "my_score": 4,
+          "url": "https://anilist.co/anime/176301",
+          "changed": "2026-12-25T21:22+00:00"
+        },
+        {
+          "id": "al-195516",
+          "title": "The Apothecary Diaries Season 3",
+          "format": "seriál",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "2. 10. 2026",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/195516",
+          "changed": "2026-12-25T21:22+00:00"
+        },
+        {
+          "id": "al-200929",
+          "title": "The Apothecary Diaries: The Late Lady’s Treasure",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "11. 12. 2026",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/200929",
+          "changed": "2026-12-25T21:22+00:00"
+        },
+        {
+          "id": "al-200927",
+          "title": "The Apothecary Diaries Season 3 Cour 2",
+          "format": "seriál",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "2. 4. 2027",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/200927",
+          "changed": "2026-12-25T21:22+00:00"
         }
       ]
     },

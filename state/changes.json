@@ -1,4 +1,48 @@
 {
+  "al-20755": {
+    "f": {
+      "status": "FINISHED",
+      "date": "10. 1. 2015",
+      "vod": "",
+      "is_new": false,
+      "seen": true,
+      "verdict": ""
+    },
+    "since": "2026-12-25T21:22+00:00"
+  },
+  "al-21170": {
+    "f": {
+      "status": "FINISHED",
+      "date": "8. 1. 2016",
+      "vod": "",
+      "is_new": false,
+      "seen": false,
+      "verdict": "ok"
+    },
+    "since": "2026-12-25T21:22+00:00"
+  },
+  "al-97985": {
+    "f": {
+      "status": "FINISHED",
+      "date": "23. 12. 2016",
+      "vod": "",
+      "is_new": false,
+      "seen": false,
+      "verdict": "nekanon"
+    },
+    "since": "2026-12-25T21:22+00:00"
+  },
+  "al-198373": {
+    "f": {
+      "status": "FINISHED",
+      "date": "20. 3. 2026",
+      "vod": "23. 7. 2026",
+      "is_new": true,
+      "seen": false,
+      "verdict": "ok"
+    },
+    "since": "2026-12-25T21:22+00:00"
+  },
   "al-16498": {
     "f": {
       "status": "FINISHED",
@@ -988,6 +1032,61 @@
       "verdict": ""
     },
     "since": null
+  },
+  "al-161645": {
+    "f": {
+      "status": "FINISHED",
+      "date": "22. 10. 2023",
+      "vod": "",
+      "is_new": false,
+      "seen": true,
+      "verdict": ""
+    },
+    "since": "2026-12-25T21:22+00:00"
+  },
+  "al-176301": {
+    "f": {
+      "status": "FINISHED",
+      "date": "10. 1. 2025",
+      "vod": "",
+      "is_new": false,
+      "seen": true,
+      "verdict": ""
+    },
+    "since": "2026-12-25T21:22+00:00"
+  },
+  "al-195516": {
+    "f": {
+      "status": "FINISHED",
+      "date": "2. 10. 2026",
+      "vod": "",
+      "is_new": true,
+      "seen": false,
+      "verdict": "ok"
+    },
+    "since": "2026-12-25T21:22+00:00"
+  },
+  "al-200929": {
+    "f": {
+      "status": "FINISHED",
+      "date": "11. 12. 2026",
+      "vod": "",
+      "is_new": true,
+      "seen": false,
+      "verdict": "spinoff"
+    },
+    "since": "2026-12-25T21:22+00:00"
+  },
+  "al-200927": {
+    "f": {
+      "status": "NOT_YET_RELEASED",
+      "date": "2. 4. 2027",
+      "vod": "",
+      "is_new": true,
+      "seen": false,
+      "verdict": "ok"
+    },
+    "since": "2026-12-25T21:22+00:00"
   },
   "al-101348": {
     "f": {
