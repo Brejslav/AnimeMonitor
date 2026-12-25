@@ -66,6 +66,8 @@ Piš česky, krátce a věcně. Nic jiného v repozitáři neměň.
    - západní dílo místo `anilist_id`: `"tmdb_type": "tv"` nebo `"movie"`, `"tmdb_id"`, `"year"` a u seriálu
      `"seasons": [1]` (které řady hodnotil, když to ze screenshotu jde poznat, jinak `[1]`).
    - `stars` je 1–5; hodnocení 0 hvězd (odpad) zapiš jako 1.
+   - Půlhvězdy zaokrouhli vždy dolů (4,5 → 4): AniList v pětihvězdičkovém hodnocení půlky neumí.
+     Jen 0,5 zapiš jako 1.
    - Když si nejsi jistý dílem nebo hodnocením, zapiš `"unclear": true` a do `"note"` co chybí.
      Bot pak pošle Mildovi dotaz a obrázek nechá na příště.
    - Do repozitáře kvůli tomu nic jiného neukládej, obrázky smaže bot po zapsání.
