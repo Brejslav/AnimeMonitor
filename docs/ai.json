@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T09:38Z",
+  "updated": "2026-12-25T21:24Z",
   "reviews": {
     "al-21281": {
       "title": "Attack on Titan: Junior High",
@@ -315,23 +315,11 @@
   ],
   "inbox": [
     {
-      "file": "inbox/2026-12-20T12-21-28-641Z-ykyd.png",
-      "title": "Assassination Classroom",
+      "file": "inbox/oprava-2026-12-25-apatykarka-s1.png",
+      "title": "Deníky apatykářky – 1. řada (oprava)",
       "stars": 4,
-      "anilist_id": 20755
-    },
-    {
-      "file": "inbox/2026-12-24T00-37-22-064Z-eq32.png",
-      "title": "Deníky apatykářky – 1. řada",
-      "stars": 5,
       "anilist_id": 161645,
-      "note": "Na ČSFD 4,5 hvězdy, zaokrouhleno na 5."
-    },
-    {
-      "file": "inbox/2026-12-24T12-03-38-241Z-kdqc.png",
-      "title": "Deníky apatykářky – 2. řada",
-      "stars": 4,
-      "anilist_id": 176301
+      "note": "Na ČSFD 4,5; AniList půlky neumí, Milda chce 4."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T21:22+00:00",
+  "updated": "2026-12-25T21:24+00:00",
   "franchises": [
     {
       "key": "al-20755",
@@ -1440,7 +1440,7 @@
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx161645-QLbzHXiYRgV2.jpg",
       "source": "AniList",
       "url": "https://anilist.co/anime/161645",
-      "my_score": 4.5,
+      "my_score": 4.0,
       "entries": [
         {
           "id": "al-161645",
@@ -1451,7 +1451,7 @@
           "date": "22. 10. 2023",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 4,
           "url": "https://anilist.co/anime/161645",
           "changed": "2026-12-25T21:22+00:00"
         },
