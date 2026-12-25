@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T21:24Z",
+  "updated": "2026-12-25T21:30Z",
   "reviews": {
     "al-21281": {
       "title": "Attack on Titan: Junior High",
@@ -315,11 +315,326 @@
   ],
   "inbox": [
     {
-      "file": "inbox/oprava-2026-12-25-apatykarka-s1.png",
-      "title": "Deníky apatykářky – 1. řada (oprava)",
+      "file": "inbox/srovnani-2026-12-25-16498",
+      "title": "Shingeki no Kyojin",
       "stars": 4,
+      "anilist_id": 16498,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-20958",
+      "title": "Shingeki no Kyojin Season 2",
+      "stars": 4,
+      "anilist_id": 20958,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-99147",
+      "title": "Shingeki no Kyojin Season 3",
+      "stars": 5,
+      "anilist_id": 99147,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-104578",
+      "title": "Shingeki no Kyojin Season 3 Part 2",
+      "stars": 5,
+      "anilist_id": 104578,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-110277",
+      "title": "Shingeki no Kyojin: The Final Season",
+      "stars": 5,
+      "anilist_id": 110277,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-131681",
+      "title": "Shingeki no Kyojin: The Final Season Part 2",
+      "stars": 5,
+      "anilist_id": 131681,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-155011",
+      "title": "Berserk: Ougon Jidai-hen - MEMORIAL EDITION",
+      "stars": 4,
+      "anilist_id": 155011,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-130003",
+      "title": "Bocchi the Rock!",
+      "stars": 5,
+      "anilist_id": 130003,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-141391",
+      "title": "Yofukashi no Uta",
+      "stars": 5,
+      "anilist_id": 141391,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-175914",
+      "title": "Yofukashi no Uta Season 2",
+      "stars": 5,
+      "anilist_id": 175914,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-127230",
+      "title": "Chainsaw Man",
+      "stars": 5,
+      "anilist_id": 127230,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-171627",
+      "title": "Chainsaw Man: Reze-hen",
+      "stars": 5,
+      "anilist_id": 171627,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-207141",
+      "title": "Yani Neko",
+      "stars": 3,
+      "anilist_id": 207141,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-171018",
+      "title": "Dandadan",
+      "stars": 5,
+      "anilist_id": 171018,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-185660",
+      "title": "Dandadan 2nd Season",
+      "stars": 4,
+      "anilist_id": 185660,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-101922",
+      "title": "Kimetsu no Yaiba",
+      "stars": 4,
+      "anilist_id": 101922,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-129874",
+      "title": "Kimetsu no Yaiba: Mugen Ressha-hen (TV)",
+      "stars": 4,
+      "anilist_id": 129874,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-142329",
+      "title": "Kimetsu no Yaiba: Yuukaku-hen",
+      "stars": 4,
+      "anilist_id": 142329,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-145139",
+      "title": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+      "stars": 4,
+      "anilist_id": 145139,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-166240",
+      "title": "Kimetsu no Yaiba: Hashira Geiko-hen",
+      "stars": 3,
+      "anilist_id": 166240,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-178788",
+      "title": "Kimetsu no Yaiba: Mugenjou-hen Movie 1 - Akaza Sairai",
+      "stars": 3,
+      "anilist_id": 178788,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-98460",
+      "title": "DEVILMAN crybaby",
+      "stars": 4,
+      "anilist_id": 98460,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-154587",
+      "title": "Sousou no Frieren",
+      "stars": 5,
+      "anilist_id": 154587,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-182255",
+      "title": "Sousou no Frieren 2nd Season",
+      "stars": 4,
+      "anilist_id": 182255,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-178025",
+      "title": "Gachiakuta",
+      "stars": 3,
+      "anilist_id": 178025,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-113415",
+      "title": "Jujutsu Kaisen",
+      "stars": 4,
+      "anilist_id": 113415,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-131573",
+      "title": "Jujutsu Kaisen 0",
+      "stars": 3,
+      "anilist_id": 131573,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-145064",
+      "title": "Jujutsu Kaisen 2nd Season",
+      "stars": 3,
+      "anilist_id": 145064,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-172463",
+      "title": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
+      "stars": 2,
+      "anilist_id": 172463,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-97986",
+      "title": "Made in Abyss",
+      "stars": 4,
+      "anilist_id": 97986,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-100643",
+      "title": "Made in Abyss: Fukaki Tamashii no Reimei",
+      "stars": 4,
+      "anilist_id": 100643,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-114745",
+      "title": "Made in Abyss: Retsujitsu no Ougonkyou",
+      "stars": 5,
+      "anilist_id": 114745,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-20",
+      "title": "NARUTO",
+      "stars": 4,
+      "anilist_id": 20,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-1735",
+      "title": "NARUTO: Shippuuden",
+      "stars": 4,
+      "anilist_id": 1735,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-30",
+      "title": "Shin Seiki Evangelion",
+      "stars": 5,
+      "anilist_id": 30,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-32",
+      "title": "Shin Seiki Evangelion Movie: Air / Magokoro wo, Kimi ni",
+      "stars": 4,
+      "anilist_id": 32,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-19815",
+      "title": "No Game No Life",
+      "stars": 4,
+      "anilist_id": 19815,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-21087",
+      "title": "One Punch Man",
+      "stars": 5,
+      "anilist_id": 21087,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-97668",
+      "title": "One Punch Man 2",
+      "stars": 3,
+      "anilist_id": 97668,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-128893",
+      "title": "Jigokuraku",
+      "stars": 4,
+      "anilist_id": 128893,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-166613",
+      "title": "Jigokuraku 2nd Season",
+      "stars": 4,
+      "anilist_id": 166613,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-101348",
+      "title": "VINLAND SAGA",
+      "stars": 4,
+      "anilist_id": 101348,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-147105",
+      "title": "Tongari Boushi no Atelier",
+      "stars": 4,
+      "anilist_id": 147105,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-170206",
+      "title": "Scott Pilgrim Takes Off",
+      "stars": 3,
+      "anilist_id": 170206,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-153800",
+      "title": "One Punch Man 3",
+      "stars": 4,
+      "anilist_id": 153800,
+      "quiet": true
+    },
+    {
+      "file": "inbox/srovnani-2026-12-25-161645",
+      "title": "Kusuriya no Hitorigoto",
+      "stars": 4.5,
       "anilist_id": 161645,
-      "note": "Na ČSFD 4,5; AniList půlky neumí, Milda chce 4."
+      "quiet": true
     }
   ]
 }

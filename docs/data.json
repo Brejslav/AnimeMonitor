@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T21:24+00:00",
+  "updated": "2026-12-25T21:33+00:00",
   "franchises": [
     {
       "key": "al-20755",
@@ -18,7 +18,7 @@
           "date": "10. 1. 2015",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/20755",
           "changed": "2026-12-25T21:22+00:00"
         },
@@ -81,7 +81,7 @@
           "date": "7. 4. 2013",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/16498",
           "changed": null
         },
@@ -107,7 +107,7 @@
           "date": "1. 4. 2017",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/20958",
           "changed": null
         },
@@ -120,7 +120,7 @@
           "date": "23. 7. 2018",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/99147",
           "changed": null
         },
@@ -133,7 +133,7 @@
           "date": "29. 4. 2019",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/104578",
           "changed": null
         },
@@ -146,7 +146,7 @@
           "date": "7. 12. 2020",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/110277",
           "changed": null
         },
@@ -159,7 +159,7 @@
           "date": "10. 1. 2022",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/131681",
           "changed": null
         }
@@ -247,7 +247,7 @@
           "date": "2. 10. 2022",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/155011",
           "changed": null
         }
@@ -270,7 +270,7 @@
           "date": "9. 10. 2022",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/130003",
           "changed": null
         },
@@ -345,7 +345,7 @@
           "date": "8. 7. 2022",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/141391",
           "changed": null
         },
@@ -358,7 +358,7 @@
           "date": "4. 7. 2025",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/175914",
           "changed": null
         }
@@ -381,7 +381,7 @@
           "date": "12. 10. 2022",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/127230",
           "changed": null
         },
@@ -394,7 +394,7 @@
           "date": "19. 9. 2025",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/171627",
           "changed": null
         },
@@ -430,7 +430,7 @@
           "date": "3. 7. 2026",
           "seen": true,
           "is_new": false,
-          "my_score": 3,
+          "my_score": 3.0,
           "url": "https://anilist.co/anime/207141",
           "changed": null
         }
@@ -453,7 +453,7 @@
           "date": "4. 10. 2024",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/171018",
           "changed": null
         },
@@ -466,7 +466,7 @@
           "date": "4. 7. 2025",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/185660",
           "changed": null
         },
@@ -515,7 +515,7 @@
           "date": "6. 4. 2019",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/101922",
           "changed": null
         },
@@ -541,7 +541,7 @@
           "date": "10. 10. 2021",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/129874",
           "changed": null
         },
@@ -554,7 +554,7 @@
           "date": "5. 12. 2021",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/142329",
           "changed": null
         },
@@ -567,7 +567,7 @@
           "date": "9. 4. 2023",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/145139",
           "changed": null
         },
@@ -580,7 +580,7 @@
           "date": "12. 5. 2024",
           "seen": true,
           "is_new": false,
-          "my_score": 3,
+          "my_score": 3.0,
           "url": "https://anilist.co/anime/166240",
           "changed": null
         },
@@ -593,7 +593,7 @@
           "date": "18. 7. 2025",
           "seen": true,
           "is_new": false,
-          "my_score": 3,
+          "my_score": 3.0,
           "url": "https://anilist.co/anime/178788",
           "changed": null
         },
@@ -642,7 +642,7 @@
           "date": "5. 1. 2018",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/98460",
           "changed": null
         }
@@ -665,7 +665,7 @@
           "date": "29. 9. 2023",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/154587",
           "changed": null
         },
@@ -678,7 +678,7 @@
           "date": "16. 1. 2026",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/182255",
           "changed": null
         },
@@ -714,7 +714,7 @@
           "date": "6. 7. 2025",
           "seen": true,
           "is_new": false,
-          "my_score": 3,
+          "my_score": 3.0,
           "url": "https://anilist.co/anime/178025",
           "changed": null
         },
@@ -750,7 +750,7 @@
           "date": "1. 4. 2023",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/128893",
           "changed": null
         },
@@ -763,7 +763,7 @@
           "date": "11. 1. 2026",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/166613",
           "changed": null
         }
@@ -786,7 +786,7 @@
           "date": "3. 10. 2020",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/113415",
           "changed": null
         },
@@ -799,7 +799,7 @@
           "date": "24. 12. 2021",
           "seen": true,
           "is_new": false,
-          "my_score": 3,
+          "my_score": 3.0,
           "url": "https://anilist.co/anime/131573",
           "changed": null
         },
@@ -812,7 +812,7 @@
           "date": "6. 7. 2023",
           "seen": true,
           "is_new": false,
-          "my_score": 3,
+          "my_score": 3.0,
           "url": "https://anilist.co/anime/145064",
           "changed": null
         },
@@ -851,7 +851,7 @@
           "date": "9. 1. 2026",
           "seen": true,
           "is_new": false,
-          "my_score": 2,
+          "my_score": 2.0,
           "url": "https://anilist.co/anime/172463",
           "changed": null
         },
@@ -887,7 +887,7 @@
           "date": "7. 7. 2017",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/97986",
           "changed": null
         },
@@ -926,7 +926,7 @@
           "date": "17. 1. 2020",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/100643",
           "changed": null
         },
@@ -939,7 +939,7 @@
           "date": "6. 7. 2022",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/114745",
           "changed": null
         },
@@ -1024,7 +1024,7 @@
           "date": "3. 10. 2002",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/20",
           "changed": null
         },
@@ -1076,7 +1076,7 @@
           "date": "15. 2. 2007",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/1735",
           "changed": null
         },
@@ -1242,7 +1242,7 @@
           "date": "3. 10. 1995",
           "seen": true,
           "is_new": false,
-          "my_score": 5,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/30",
           "changed": null
         },
@@ -1255,7 +1255,7 @@
           "date": "19. 7. 1997",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/32",
           "changed": null
         },
@@ -1330,7 +1330,7 @@
           "date": "9. 4. 2014",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/19815",
           "changed": null
         },
@@ -1355,7 +1355,7 @@
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21087-B5DHjqZ3kW4b.jpg",
       "source": "AniList",
       "url": "https://anilist.co/anime/21087",
-      "my_score": 3.7,
+      "my_score": 4.0,
       "entries": [
         {
           "id": "al-21087",
@@ -1366,7 +1366,7 @@
           "date": "5. 10. 2015",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 5.0,
           "url": "https://anilist.co/anime/21087",
           "changed": null
         },
@@ -1379,7 +1379,7 @@
           "date": "10. 4. 2019",
           "seen": true,
           "is_new": false,
-          "my_score": 3,
+          "my_score": 3.0,
           "url": "https://anilist.co/anime/97668",
           "changed": null
         },
@@ -1392,7 +1392,7 @@
           "date": "12. 10. 2025",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/153800",
           "changed": null
         },
@@ -1428,7 +1428,7 @@
           "date": "17. 11. 2023",
           "seen": true,
           "is_new": false,
-          "my_score": 3,
+          "my_score": 3.0,
           "url": "https://anilist.co/anime/170206",
           "changed": null
         }
@@ -1440,7 +1440,7 @@
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx161645-QLbzHXiYRgV2.jpg",
       "source": "AniList",
       "url": "https://anilist.co/anime/161645",
-      "my_score": 4.0,
+      "my_score": 4.2,
       "entries": [
         {
           "id": "al-161645",
@@ -1451,7 +1451,7 @@
           "date": "22. 10. 2023",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.5,
           "url": "https://anilist.co/anime/161645",
           "changed": "2026-12-25T21:22+00:00"
         },
@@ -1464,7 +1464,7 @@
           "date": "10. 1. 2025",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/176301",
           "changed": "2026-12-25T21:22+00:00"
         },
@@ -1526,7 +1526,7 @@
           "date": "8. 7. 2019",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/101348",
           "changed": null
         },
@@ -1562,7 +1562,7 @@
           "date": "6. 4. 2026",
           "seen": true,
           "is_new": false,
-          "my_score": 4,
+          "my_score": 4.0,
           "url": "https://anilist.co/anime/147105",
           "changed": null
         },
