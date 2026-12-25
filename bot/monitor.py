@@ -107,7 +107,7 @@ MEDIA_FIELDS = """
 USER_LIST_QUERY = """
 query ($user: String) {
   MediaListCollection(userName: $user, type: ANIME) {
-    lists { entries { status score(format: POINT_5) media { id } } }
+    lists { entries { status score(format: POINT_100) media { id } } }
   }
 }
 """
@@ -127,7 +127,7 @@ def fetch_user_list(user):
     entries = {}
     for lst in data["MediaListCollection"]["lists"]:
         for e in lst["entries"]:
-            entries[e["media"]["id"]] = {"status": e["status"], "score": e["score"]}
+            entries[e["media"]["id"]] = {"status": e["status"], "score": round(e["score"] / 10) / 2}  # 0–100 → stars, by halves
     return entries
 
 

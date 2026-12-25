@@ -83,8 +83,8 @@ def check():
                     isinstance(i.get("anilist_id"), int) or (i.get("tmdb_type") in ("tv", "movie")
                                                              and isinstance(i.get("tmdb_id"), int))):
                 errors.append(f"inbox {i['file']}: potřebuje anilist_id, nebo tmdb_type a tmdb_id (jinak unclear)")
-            elif not i.get("unclear") and i.get("stars") not in (1, 2, 3, 4, 5):
-                errors.append(f"inbox {i['file']}: stars musí být 1–5")
+            elif not i.get("unclear") and i.get("stars") not in {n / 2 for n in range(1, 11)}:
+                errors.append(f"inbox {i['file']}: stars musí být 0.5–5 po půlkách")
     for e in errors:
         print(e, file=sys.stderr)
     print("OK" if not errors else f"{len(errors)} chyb")

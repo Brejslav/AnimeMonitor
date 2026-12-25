@@ -25,7 +25,7 @@ mutation ($id: Int, $score: Int) {
 
 
 def save_anilist(media_id, stars, token):
-    res = m.http_json(m.ANILIST_URL, {"query": SAVE, "variables": {"id": media_id, "score": int(stars) * 20}},
+    res = m.http_json(m.ANILIST_URL, {"query": SAVE, "variables": {"id": media_id, "score": round(stars * 20)}},
                       headers={"Authorization": f"Bearer {token}"})
     if res.get("errors"):
         raise RuntimeError(res["errors"])
@@ -74,7 +74,8 @@ def main():
         done[f] = item["title"]
         if path.exists() and path.parent == INBOX:
             path.unlink()
-        report.append(f"• {item['title']} – {item['stars']}/5 → {where}")
+        if not item.get("quiet"):  # bulk corrections are not worth a message
+            report.append(f"• {item['title']} – {item['stars']}/5 → {where}")
     if changed_settings:
         m.save_json(m.SETTINGS_FILE, settings)
     m.save_json(DONE_FILE, done)

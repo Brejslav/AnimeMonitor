@@ -30,6 +30,8 @@ main { display: grid; gap: 12px; }
 .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; }
 .head h2 { margin: 0; font-size: 17px; }
 .stars { color: #e0a800; letter-spacing: 1px; }
+.half { position: relative; }
+.half::before { content: "★"; position: absolute; left: 0; top: 0; width: 50%; overflow: hidden; }
 .toggles { display: flex; gap: 14px; font-size: 13px; }
 .toggles label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
 ul.entries { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
