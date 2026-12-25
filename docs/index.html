@@ -18,6 +18,7 @@
       <button data-filter="priority">Prioritní</button>
       <button data-filter="all">Vše sledované</button>
       <button data-filter="sleeping">Uspané</button>
+      <button data-filter="waiting">Očekávám</button>
     </div>
     <input id="search" type="search" placeholder="Hledat název…">
     <button id="add-btn" title="Přidat, co jsem viděl">+ Viděl jsem</button>
@@ -27,6 +28,13 @@
   <p id="save-status" class="muted" hidden></p>
   <section id="pending" class="card tips" hidden></section>
   <section id="tips" class="card tips" hidden></section>
+  <section id="waiting-add" class="card tips" hidden>
+    <h2>Na co čekám</h2>
+    <p class="muted">Napiš název a vyber ho ze seznamu. Datum vydání se kontroluje každý pátek.</p>
+    <input id="waiting-query" type="search" placeholder="Název anime…" autocomplete="off">
+    <ul id="waiting-results" class="results"></ul>
+    <p id="waiting-status" class="muted"></p>
+  </section>
   <main id="list"></main>
 
   <dialog id="settings">

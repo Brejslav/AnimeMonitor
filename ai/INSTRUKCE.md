@@ -71,16 +71,26 @@ Piš česky, krátce a věcně. Nic jiného v repozitáři neměň.
      Bot pak pošle Mildovi dotaz a obrázek nechá na příště.
    - Do repozitáře kvůli tomu nic jiného neukládej, obrázky smaže bot po zapsání.
    - Z `inbox` vyhoď položky, jejichž obrázek už v `inbox_screenshots` není (bot je zpracoval).
-6. Tipy z `existing_suggestions` nech v souboru, pokud nejsou zastaralé. Hodnocení z `reviews` neměň,
+6. **Očekávám** (`waiting`): anime, na která Milda čeká. U každého, kde `exact` je `false` a ještě nevyšlo,
+   hledej na webu, jestli už je oznámené přesnější datum (oficiální web, Anime News Network, Crunchyroll).
+   Najdeš-li přesnější údaj než `date`, zapiš ho do `waiting` v `docs/ai.json` (klíč = `id`):
+   ```json
+   "wait-eleceed": { "date": "4. 7. 2027", "note": "Datum oznámil oficiální web.", "url": "https://…" }
+   ```
+   - `date`: přesné datum přesně ve tvaru `d. m. rrrr`, jinak přibližně („červenec 2027“, „léto 2027“).
+   - `url` je zdroj a je povinná. Neověřené odhady a spekulace nezapisuj.
+   - Položky, u kterých je už `exact` `true`, nebo které v `waiting` z výstupu nejsou, z `ai.json` vyhoď.
+7. Tipy z `existing_suggestions` nech v souboru, pokud nejsou zastaralé. Hodnocení z `reviews` neměň,
    leda by bylo zjevně špatně.
-7. Nastav `"updated"` na dnešní datum a čas v UTC (ISO 8601) a spusť `python bot/ai_todo.py --check`.
+8. Nastav `"updated"` na dnešní datum a čas v UTC (ISO 8601) a spusť `python bot/ai_todo.py --check`.
    Opravuj, dokud nevypíše `OK`.
-8. Ulož jen `docs/ai.json`: `git add docs/ai.json && git commit -m "AI kontrola: <datum>"`
+9. Ulož jen `docs/ai.json`: `git add docs/ai.json && git commit -m "AI kontrola: <datum>"`
    a pošli ho na větev `claude/ai-kontrola`: `git push -f origin claude/ai-kontrola`. Do `main` nic neposílej.
    Pak spusť páteční běh bota, ať nečeká na plánovač GitHubu:
    `gh api -X POST repos/Brejslav/AnimeMonitor/actions/workflows/monitor.yml/dispatches -f ref=main`.
    Bot si soubor z větve `claude/ai-kontrola` vezme sám a pošle Mildovi zprávu.
-9. Na závěr napiš krátké shrnutí: kolik dílů jsi posoudil, co se skrylo, jaké jsou nové tipy a co jsi přečetl ze screenshotů.
+10. Na závěr napiš krátké shrnutí: kolik dílů jsi posoudil, co se skrylo, jaké jsou nové tipy, co jsi přečetl ze screenshotů
+    a co je nového u očekávaných anime.
 
 ## Tvar souboru `docs/ai.json`
 
@@ -90,6 +100,8 @@ Piš česky, krátce a věcně. Nic jiného v repozitáři neměň.
   "reviews": {
     "al-165253": { "title": "BOCCHI THE ROCK! Recap Part 1", "verdict": "sestrih", "note": "Sestřih 1. řady." }
   },
-  "suggestions": []
+  "suggestions": [],
+  "waiting": {},
+  "inbox": []
 }
 ```

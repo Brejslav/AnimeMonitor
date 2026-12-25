@@ -13,6 +13,7 @@ import json
 import os
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -287,6 +288,80 @@ def build_anilist_franchises(user_list, media):
     return franchises
 
 
+# ---------------------------------------------------------------- "Očekávám" (titles the user waits for)
+
+WAITING_QUERY = """
+query ($s: String) {
+  Page(perPage: 10) {
+    media(search: $s, type: ANIME, status_in: [NOT_YET_RELEASED, RELEASING]) { %s synonyms }
+  }
+}
+""" % MEDIA_FIELDS
+
+
+def plain(s):
+    """Lower case letters and digits only, so "Historié" matches "historie"."""
+    s = unicodedata.normalize("NFKD", s or "")
+    return "".join(c for c in s.lower() if c.isalnum())
+
+
+def exact_date(text):
+    """"9. 1. 2027" → "2027-01-09"; anything less precise → None."""
+    try:
+        d, mo, y = (int(x) for x in (text or "").replace(" ", "").split("."))
+        return f"{y:04d}-{mo:02d}-{d:02d}"
+    except ValueError:
+        return None
+
+
+def find_waiting(name):
+    """AniList title for a name typed by hand; only an exact match counts."""
+    want = plain(name)
+    if not want:
+        return None
+    for m in anilist(WAITING_QUERY, {"s": name})["Page"]["media"]:
+        names = [m["title"].get("english"), m["title"].get("romaji"), *(m.get("synonyms") or [])]
+        if want in {plain(n) for n in names}:
+            return m
+    return None
+
+
+def collect_waiting(settings, ai):
+    """settings["waiting"] → rows with the best known release date.
+
+    A name without anilist_id is searched every week until AniList knows it. When AniList
+    has no exact date, the one the AI check found on the web is used (ai.json → "waiting").
+    """
+    items = settings.get("waiting", [])
+    media = fetch_media([w["anilist_id"] for w in items if w.get("anilist_id")])
+    out = []
+    for w in items:
+        m = media.get(w.get("anilist_id"))
+        if not m and not w.get("anilist_id"):
+            try:
+                m = find_waiting(w["name"])
+            except Exception as e:  # one failed search must not stop the run
+                log(f"Waiting search failed for {w['name']}: {e}")
+            if m:
+                w["anilist_id"] = m["id"]
+        row = {"id": w["id"], "title": title_of(m) if m else w["name"], "waiting": True, "seen": False, "is_new": True}
+        if m:
+            row.update(media=f"al-{m['id']}", cover=m["coverImage"]["large"], url=m["siteUrl"],
+                       format=FORMAT_CZ.get(m["format"], m["format"]) or "formát zatím neznámý",
+                       status=m["status"], status_cz=STATUS_CZ.get(m["status"], m["status"]),
+                       date=date_text(m["startDate"], m.get("season"), m.get("seasonYear")))
+        else:
+            row.update(media=None, cover=None, url=None, format="", status="UNKNOWN",
+                       status_cz="na AniListu zatím není", date=date_text(None))
+        found = ai.get("waiting", {}).get(w["id"], {})
+        if found.get("date") and row["status"] in ("NOT_YET_RELEASED", "UNKNOWN") and not exact_date(row["date"]):
+            row["date"] = found["date"]
+        row["note"] = found.get("note", "")
+        row["note_url"] = found.get("url", "")
+        out.append(row)
+    return out
+
+
 # ---------------------------------------------------------------- TMDB
 
 def tmdb(path, token, **params):
@@ -469,7 +544,7 @@ def open_suggestions(ai, settings):
     return [s for s in ai.get("suggestions", []) if s.get("id") not in done]
 
 
-def news_of(franchises, settings, ai=None):
+def news_of(franchises, settings, ai=None, waiting=()):
     """Unseen entries in watched franchises, keyed by entry id → state string."""
     ai = ai or {}
     prefs = settings.get("franchises", {})
@@ -489,6 +564,15 @@ def news_of(franchises, settings, ai=None):
                         + (f", VOD {e['vod']}" if e.get("vod") else ""),
                 "priority": p.get("priority", False),
             }
+    for e in waiting:
+        if e["media"] in news:
+            continue  # already reported with its franchise
+        out = e["status"] in ("RELEASING", "FINISHED")
+        news[e["id"]] = {
+            "state": "vyšlo" if out else f"{e['status']}|{e['date']}",
+            "line": f"Očekávám: {e['title']} – {e['status_cz']}, {e['date']}",
+            "priority": False,
+        }
     for sug in open_suggestions(ai, settings):
         fk = sug.get("franchise_key")
         if fk and not prefs.get(fk, {}).get("watch", True):
@@ -505,6 +589,8 @@ def news_of(franchises, settings, ai=None):
 def changes(news, old_state):
     out = []
     for eid, n in news.items():
+        if eid.startswith("wait-") and eid not in old_state:
+            continue  # just added by the user, who saw its date in the app
         if old_state.get(eid) != n["state"]:
             out.append(n)
     out.sort(key=lambda n: (not n["priority"], n["line"]))
@@ -585,7 +671,7 @@ def stamp_changes(franchises, ai, now):
                       "verdict": reviews.get(e["id"], {}).get("verdict", "")}
             prev = (old or {}).get(e["id"])
             if prev is None:
-                since = now if old is not None else None
+                since = now if old is not None and not e.get("waiting") else None
             else:
                 pf = prev.get("f")
                 if pf is None:  # old format "status|date|…": compare what it had
@@ -611,11 +697,13 @@ def main():
 
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     ai = load_json(AI_FILE, {})
-    stamp_changes(franchises, ai, now)
-    save_json(DATA_FILE, {"updated": now, "franchises": franchises})
+    waiting = collect_waiting(settings, ai)
+    save_json(SETTINGS_FILE, settings)  # keeps ids found for names in "waiting"
+    stamp_changes(franchises + [{"entries": waiting}], ai, now)
+    save_json(DATA_FILE, {"updated": now, "franchises": franchises, "waiting": waiting})
 
     old_state = load_json(STATE_FILE, {})
-    news = news_of(franchises, settings, ai)
+    news = news_of(franchises, settings, ai, waiting)
     changed = changes(news, old_state)
     first_run = not STATE_FILE.exists()
     if changed and not first_run:

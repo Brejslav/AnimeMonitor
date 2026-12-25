@@ -74,7 +74,7 @@ async function saveSettings() {
     const mine = settings;
     await loadSettings();
     settings.franchises = { ...settings.franchises, ...mine.franchises };
-    for (const k of ["hidden_entries", "shown_entries", "dismissed_suggestions", "added_suggestions", "western", "anilist_extra"]) {
+    for (const k of ["hidden_entries", "shown_entries", "dismissed_suggestions", "added_suggestions", "western", "anilist_extra", "waiting"]) {
       if (mine[k]) settings[k] = mine[k];
     }
     saveSettings();
@@ -216,13 +216,169 @@ function card(f) {
   </article>`;
 }
 
+// ---------------------------------------------------------------- "Očekávám"
+
+const waitingLive = {};  // rows for titles added since the last weekly run, read straight from AniList
+const waitingRow = (w) => (data.waiting || []).find((e) => e.id === w.id && (e.media || !w.anilist_id)) || waitingLive[w.id] ||
+  { id: w.id, title: w.name, status: "UNKNOWN", status_cz: "bot ho dohledá při příští kontrole", date: "datum zatím neznámé" };
+const waitingRows = () => (settings.waiting || []).map(waitingRow);
+
+function exactDate(text) {
+  const m = String(text || "").match(/^(\d+)\. (\d+)\. (\d{4})$/);
+  return m ? new Date(Number(m[3]), m[2] - 1, Number(m[1])) : null;
+}
+
+// Exact dates first, then the ones with at least a year, unknown last.
+function waitingOrder(e) {
+  const d = exactDate(e.date);
+  if (d) return d.getTime();
+  const y = String(e.date).match(/\d{4}/);
+  return y ? new Date(Number(y[0]), 11, 31).getTime() : Infinity;
+}
+
+function countdown(e) {
+  const d = exactDate(e.date);
+  if (!d) return e.status === "NOT_YET_RELEASED" && /\d{4}/.test(e.date) ? "přesný den se zatím neví" : "";
+  const days = Math.round((d - new Date().setHours(0, 0, 0, 0)) / 86400000);
+  if (days < 0) return "";
+  return days === 0 ? "dnes!" : days === 1 ? "zítra" : days < 5 ? `za ${days} dny` : `za ${days} dní`;
+}
+
+function waitingCard(e) {
+  return `<article class="card waiting">
+    ${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<img alt="">`}
+    <div>
+      <div class="head">
+        <h2>${isChanged(e) ? `<span class="dot" title="Změna od tvé poslední návštěvy"></span>` : ""}${e.url
+          ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</h2>
+        <button class="ghost small" data-unwait="${esc(e.id)}">odebrat</button>
+      </div>
+      <ul class="entries"><li>
+        <span class="badge ${esc(e.status)}">${esc(e.status_cz)}</span>
+        <span class="muted">${esc(e.format)}</span>
+        <span class="date">${esc(e.date)}</span>
+        <span class="muted">${esc(countdown(e))}</span>
+        ${e.note ? `<span class="why">${esc(e.note)}${e.note_url
+          ? ` <a href="${esc(e.note_url)}" target="_blank" rel="noopener">zdroj</a>` : ""}</span>` : ""}
+      </li></ul>
+    </div>
+  </article>`;
+}
+
+function renderWaiting() {
+  const list = waitingRows().filter((e) => !query || e.title.toLowerCase().includes(query))
+    .sort((a, b) => (waitingOrder(a) - waitingOrder(b)) || a.title.localeCompare(b.title, "cs"));
+  $("#list").innerHTML = list.length ? list.map(waitingCard).join("")
+    : `<p class="empty muted">${query ? "Nic tu není." : "Zatím na nic nečekáš. Přidej první název nahoře."}</p>`;
+}
+
+const WAITING_FIELDS = `id format status title { romaji english } startDate { year month day } season seasonYear
+  coverImage { large medium } siteUrl`;
+const STATUS_CZ = { NOT_YET_RELEASED: "ohlášeno", RELEASING: "vychází", FINISHED: "vyšlo", HIATUS: "pozastaveno", CANCELLED: "zrušeno" };
+const FORMAT_CZ = { TV: "seriál", TV_SHORT: "krátký seriál", MOVIE: "film", ONA: "web seriál" };
+const MONTHS_CZ = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
+const SEASONS_CZ = { WINTER: "zima", SPRING: "jaro", SUMMER: "léto", FALL: "podzim" };
+
+// Same wording as date_text() in bot/monitor.py.
+function dateText(m) {
+  const { year: y, month: mo, day: d } = m.startDate || {};
+  if (y && mo && d) return `${d}. ${mo}. ${y}`;
+  if (y && mo) return `${MONTHS_CZ[mo - 1]} ${y}`;
+  if (m.season && (m.seasonYear || y)) return `${SEASONS_CZ[m.season]} ${m.seasonYear || y}`;
+  return y ? String(y) : "datum zatím neznámé";
+}
+
+function liveRow(id, m) {
+  return { id, title: m.title.english || m.title.romaji, cover: m.coverImage?.large, url: m.siteUrl,
+    format: FORMAT_CZ[m.format] || m.format || "", status: m.status, status_cz: STATUS_CZ[m.status] || m.status, date: dateText(m) };
+}
+
+// Titles the weekly run has not seen yet.
+async function loadWaitingLive() {
+  const known = new Set((data.waiting || []).filter((e) => e.media).map((e) => e.id));
+  const missing = (settings.waiting || []).filter((w) => w.anilist_id && !known.has(w.id) && !waitingLive[w.id]);
+  if (!missing.length) return;
+  try {
+    const d = await anilistQuery(`query ($ids: [Int]) { Page(perPage: 50) { media(id_in: $ids) { ${WAITING_FIELDS} } } }`,
+      { ids: missing.map((w) => w.anilist_id) });
+    for (const w of missing) {
+      const m = d.Page.media.find((x) => x.id === w.anilist_id);
+      if (m) waitingLive[w.id] = liveRow(w.id, m);
+    }
+    if (filter === "waiting") render();
+  } catch (e) { /* the weekly run fills it in */ }
+}
+
+const wait = { results: [], timer: null, run: 0 };
+
+function renderWaitingResults() {
+  const q = $("#waiting-query").value.trim();
+  $("#waiting-results").innerHTML = q.length < 2 ? "" : wait.results.map((m, i) => `<li data-i="${i}">
+    ${m.coverImage?.medium ? `<img src="${esc(m.coverImage.medium)}" alt="">` : `<img alt="">`}
+    <span><b>${esc(m.title.english || m.title.romaji)}</b><br><span class="muted">${esc([FORMAT_CZ[m.format] || m.format,
+      STATUS_CZ[m.status], dateText(m)].filter(Boolean).join(" · "))}</span></span></li>`).join("") +
+    `<li data-i="name"><span>Přidat jen název <b>${esc(q)}</b><br><span class="muted">Když v seznamu není. Bot ho bude každý týden hledat.</span></span></li>`;
+}
+
+async function searchWaiting() {
+  const q = $("#waiting-query").value.trim();
+  const run = ++wait.run;
+  wait.results = [];
+  $("#waiting-status").textContent = "";
+  if (q.length >= 2) {
+    try {
+      const d = await anilistQuery(`query ($s: String) { Page(perPage: 8) { media(search: $s, type: ANIME, sort: SEARCH_MATCH,
+        status_in: [NOT_YET_RELEASED, RELEASING]) { ${WAITING_FIELDS} } } }`, { s: q });
+      if (run !== wait.run) return;  // a newer search is running
+      wait.results = d.Page.media;
+    } catch (e) {
+      if (run !== wait.run) return;
+      $("#waiting-status").textContent = `Hledání selhalo: ${e.message}`;
+    }
+  }
+  renderWaitingResults();
+}
+
+function addWaiting(name, m) {
+  const slug = name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+  const id = m ? `wait-al-${m.id}` : `wait-${slug}`;
+  const list = settings.waiting || [];
+  if (list.some((w) => w.id === id || (m && w.anilist_id === m.id))) {
+    $("#waiting-status").textContent = `${name} už v seznamu je.`;
+    return;
+  }
+  settings.waiting = [...list, m ? { id, name, anilist_id: m.id } : { id, name }];
+  if (m) waitingLive[id] = liveRow(id, m);
+  $("#waiting-query").value = "";
+  wait.run++;
+  wait.results = [];
+  renderWaitingResults();
+  $("#waiting-status").textContent = `Přidáno: ${name}.`;
+  scheduleSave();
+  render();
+}
+
+$("#waiting-query").addEventListener("input", () => { clearTimeout(wait.timer); wait.timer = setTimeout(searchWaiting, 400); });
+$("#waiting-results").addEventListener("click", (ev) => {
+  const i = ev.target.closest("li")?.dataset.i;
+  if (i === undefined) return;
+  const m = wait.results[Number(i)];
+  if (i === "name") addWaiting($("#waiting-query").value.trim());
+  else if (m) addWaiting(m.title.english || m.title.romaji, m);
+});
+
 function render() {
+  const isWaiting = filter === "waiting";
+  $("#waiting-add").hidden = !isWaiting;
+  document.querySelector('[data-filter="waiting"]').innerHTML =
+    `${dotted(waitingRows()) ? `<span class="dot" title="Něco se tu změnilo"></span>` : ""}Očekávám`;
   const list = data.franchises.filter(visible)
     .sort((a, b) => (pref(b.key).priority - pref(a.key).priority) || a.title.localeCompare(b.title, "cs"));
   const loose = filter === "news" ? openTips().filter((t) => !data.franchises.some((f) => f.key === t.franchise_key)) : [];
   $("#tips").innerHTML = loose.length ? `<h2>Tipy od AI</h2><ul class="entries">${loose.map(tipRow).join("")}</ul>` : "";
   $("#tips").hidden = !loose.length;
-  $("#list").innerHTML = list.length ? list.map(card).join("")
+  if (isWaiting) renderWaiting();
+  else $("#list").innerHTML = list.length ? list.map(card).join("")
     : `<p class="empty muted">${data.franchises.length ? "Nic tu není." : "Zatím žádná data. Bot je stáhne při prvním běhu."}</p>`;
   // Opening a folder counts as having seen its changes.
 $("#list").addEventListener("toggle", (ev) => {
@@ -247,6 +403,12 @@ $("#list").addEventListener("click", (ev) => {
     if (!t) return;
     if (d.tipAdd) { addTip(t); status("Přidáno. Bot ho načte při příštím běhu."); }
     else toggleList("dismissed_suggestions", t.id, true);
+    scheduleSave();
+    render();
+    return;
+  }
+  if (d.unwait) {
+    settings.waiting = (settings.waiting || []).filter((w) => w.id !== d.unwait);
     scheduleSave();
     render();
     return;
@@ -284,7 +446,15 @@ $("#list").addEventListener("toggle", (ev) => {
   if (card && !card.querySelector("details summary .dot")) card.querySelector("h2 .dot")?.remove();
 }, true);
 
-document.querySelectorAll(".toolbar .filters button").forEach((b) => b.addEventListener("click", () => { filter = b.dataset.filter; render(); }));
+document.querySelectorAll(".toolbar .filters button").forEach((b) => b.addEventListener("click", () => {
+  filter = b.dataset.filter;
+  if (filter === "waiting") {  // opening the tab counts as having seen its changes
+    const rows = waitingRows();
+    rows.forEach((e) => openedNow.add(e.id));
+    ack(rows);
+  }
+  render();
+}));
 $("#search").addEventListener("input", (ev) => { query = ev.target.value.trim().toLowerCase(); render(); });
 $("#settings-btn").addEventListener("click", () => {
   $("#token").value = token();
@@ -524,6 +694,7 @@ document.addEventListener("paste", (ev) => {
     (ai.updated ? ` · AI kontrola ${new Date(ai.updated).toLocaleDateString("cs-CZ")}` : "");
   render();
   loadPending();
+  loadWaitingLive();
   // New entries shown straight in the cards count as seen once the page has been opened.
   ack(data.franchises.flatMap((f) => news(f)));
 })();
