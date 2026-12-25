@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T09:36Z",
+  "updated": "2026-12-25T09:38Z",
   "reviews": {
     "al-21281": {
       "title": "Attack on Titan: Junior High",
@@ -240,6 +240,41 @@
       "title": "Chainsaw Man: Shikaku-hen",
       "verdict": "ok",
       "note": "Oblouk Assassins (Shikaku-hen), navazuje na film Reze."
+    },
+    "al-221347": {
+      "title": "Dandadan Movie",
+      "verdict": "ok",
+      "note": "První celovečerní film, adaptuje oblouk Zuma z mangy; navazuje na 3. řadu."
+    },
+    "al-21170": {
+      "title": "Assassination Classroom Second Season",
+      "verdict": "ok",
+      "note": "Druhá řada, závěr příběhu."
+    },
+    "al-198373": {
+      "title": "Assassination Classroom the Movie: Our Time",
+      "verdict": "ok",
+      "note": "Film k 10. výročí, adaptuje kapitoly mangy vynechané v seriálu; vidět až po 2. řadě."
+    },
+    "al-97985": {
+      "title": "Koro Sensei Quest!",
+      "verdict": "nekanon",
+      "note": "Parodický chibi spin-off ve stylu fantasy hry."
+    },
+    "al-195516": {
+      "title": "The Apothecary Diaries Season 3",
+      "verdict": "ok",
+      "note": "Třetí řada (první polovina)."
+    },
+    "al-200927": {
+      "title": "The Apothecary Diaries Season 3 Cour 2",
+      "verdict": "ok",
+      "note": "Druhá polovina 3. řady."
+    },
+    "al-200929": {
+      "title": "The Apothecary Diaries: The Late Lady’s Treasure",
+      "verdict": "spinoff",
+      "note": "Film s novým samostatným příběhem přímo od autora předlohy Nacu Hjúgy."
     }
   },
   "suggestions": [
@@ -265,7 +300,38 @@
       "add": {
         "anilist_id": 208192
       }
+    },
+    {
+      "id": "naruto-x-ninku",
+      "franchise_key": "al-20",
+      "franchise": "Naruto",
+      "title": "NARUTO×NINKU",
+      "note": "Čtyři nové díly: mladý Naruto se ztratí ve světě Ninku. Crossover s původním příběhem, datum zatím neznámé.",
+      "url": "https://anilist.co/anime/162561",
+      "add": {
+        "anilist_id": 162561
+      }
     }
   ],
-  "inbox": []
+  "inbox": [
+    {
+      "file": "inbox/2026-12-20T12-21-28-641Z-ykyd.png",
+      "title": "Assassination Classroom",
+      "stars": 4,
+      "anilist_id": 20755
+    },
+    {
+      "file": "inbox/2026-12-24T00-37-22-064Z-eq32.png",
+      "title": "Deníky apatykářky – 1. řada",
+      "stars": 5,
+      "anilist_id": 161645,
+      "note": "Na ČSFD 4,5 hvězdy, zaokrouhleno na 5."
+    },
+    {
+      "file": "inbox/2026-12-24T12-03-38-241Z-kdqc.png",
+      "title": "Deníky apatykářky – 2. řada",
+      "stars": 4,
+      "anilist_id": 176301
+    }
+  ]
 }

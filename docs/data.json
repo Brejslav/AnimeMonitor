@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T12:44+00:00",
+  "updated": "2026-12-25T09:38+00:00",
   "franchises": [
     {
       "key": "al-16498",
@@ -338,15 +338,15 @@
         {
           "id": "al-204429",
           "title": "Chainsaw Man: Shikaku-hen",
-          "format": "formát zatím neznámý",
+          "format": "seriál",
           "status": "NOT_YET_RELEASED",
           "status_cz": "ohlášeno",
-          "date": "datum zatím neznámé",
+          "date": "léto 2027",
           "seen": false,
           "is_new": true,
           "my_score": null,
           "url": "https://anilist.co/anime/204429",
-          "changed": "2026-12-18T12:44+00:00"
+          "changed": "2026-12-25T09:38+00:00"
         }
       ]
     },
@@ -409,16 +409,29 @@
         },
         {
           "id": "al-198966",
-          "title": "Dandadan 3rd Season",
+          "title": "DAN DA DAN Season 3",
           "format": "seriál",
           "status": "NOT_YET_RELEASED",
           "status_cz": "ohlášeno",
-          "date": "2027",
+          "date": "červenec 2027",
           "seen": false,
           "is_new": true,
           "my_score": null,
           "url": "https://anilist.co/anime/198966",
-          "changed": null
+          "changed": "2026-12-25T09:38+00:00"
+        },
+        {
+          "id": "al-221347",
+          "title": "Dandadan Movie",
+          "format": "film",
+          "status": "NOT_YET_RELEASED",
+          "status_cz": "ohlášeno",
+          "date": "2028",
+          "seen": false,
+          "is_new": true,
+          "my_score": null,
+          "url": "https://anilist.co/anime/221347",
+          "changed": "2026-12-25T09:38+00:00"
         }
       ]
     },
@@ -785,12 +798,12 @@
           "format": "seriál",
           "status": "NOT_YET_RELEASED",
           "status_cz": "ohlášeno",
-          "date": "datum zatím neznámé",
+          "date": "říjen 2027",
           "seen": false,
           "is_new": true,
           "my_score": null,
           "url": "https://anilist.co/anime/209895",
-          "changed": null
+          "changed": "2026-12-25T09:38+00:00"
         }
       ]
     },
@@ -1450,6 +1463,19 @@
           "my_score": 4,
           "url": "https://www.themoviedb.org/movie/666243",
           "changed": null
+        },
+        {
+          "id": "tmdb-movie-1203329",
+          "title": "Zaklínač: Sirény z hlubin",
+          "format": "film",
+          "status": "FINISHED",
+          "status_cz": "vyšlo",
+          "date": "10. 2. 2025",
+          "seen": false,
+          "is_new": false,
+          "my_score": null,
+          "url": "https://www.themoviedb.org/movie/1203329",
+          "changed": "2026-12-25T09:38+00:00"
         }
       ]
     }
